@@ -1,0 +1,81 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{cv-style}
+\usepackage[italian]{babel}
+\geometry{margin=0.48in}
+\hypersetup{
+  pdftitle={CV - Filippo Lollato - Sviluppatore C++ e Python},
+  pdfauthor={Filippo Lollato}
+}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.15ex}
+\titlespacing*{\section}{0pt}{0.65ex}{0.25ex}
+\setlist[itemize]{leftmargin=*, noitemsep, topsep=1pt, partopsep=0pt}
+\renewcommand{\cvskill}[2]{\noindent\textbf{#1}: #2\\[0.2ex]}
+
+\begin{document}
+
+\name{Filippo Lollato}
+\contact{\href{mailto:filippo@lollato.dev}{filippo@lollato.dev} \enskip\textbullet\enskip \href{https://filippo.lollato.dev}{filippo.lollato.dev} \enskip\textbullet\enskip \href{https://github.com/xupremix}{github.com/xupremix} \enskip\textbullet\enskip Trento / Bassano del Grappa, Italia}
+\vspace{-1.2ex}
+
+\section{Profilo}
+Laureato in Informatica e studente magistrale in Artificial Intelligence Systems all'Università di Trento, con solida esperienza di programmazione di sistema e sviluppo software in \textbf{C++}, \textbf{Python 3} e \textbf{Rust}. Autore di un framework di deep learning open-source con compilazione type-safe e tooling dedicato, con esperienza pratica in programmazione orientata agli oggetti (OOP), librerie C++ con CMake, gestione di dati strutturati e applicazioni di \textbf{Computer Vision} e Machine Learning su dati visivi. Abituato a lavorare in team, code review, debugging e testing; disponibile a trasferte per attività di test e rilascio.
+
+\section{Istruzione}
+\noindent\textbf{Laurea Magistrale in Artificial Intelligence Systems} \hfill \textsl{2025--26 a oggi}\\
+\noindent Università di Trento \hfill Trento, Italia\\
+\textsl{Corsi e focus}: Computer Vision, Advanced Computer Vision, Deep Learning, Machine Learning su dati visivi, architetture neurali e sistemi distribuiti.
+
+\vspace{0.3ex}
+\noindent\textbf{Laurea Triennale in Informatica} \hfill \textsl{2022--23 -- 2024--25}\\
+\noindent Università di Trento \hfill Trento, Italia\\
+\textsl{Corsi rilevanti}: Programmazione di Sistema, Sistemi Operativi, Algoritmi e Strutture Dati, Architettura degli Elaboratori, Algebra Lineare, Probabilità e Statistica.
+
+\section{Esperienza}
+\noindent\textbf{Tutor universitario / Assistente alla didattica} \hfill \textsl{2024--25 a oggi}\\
+\noindent Università di Trento \hfill Trento, Italia
+\begin{itemize}
+  \item Tutoraggio accademico in Programmazione Avanzata, Rust e Compilatori dal terzo anno di laurea triennale.
+  \item Revisione del codice degli studenti, supporto al debugging, analisi degli errori di compilazione e progettazione modulare; forte attitudine al lavoro in team e alla comunicazione tecnica chiara.
+\end{itemize}
+
+\section{Progetti Rilevanti}
+\noindent\textbf{incin -- Framework Deep Learning Type-Safe} (\href{https://github.com/xupremix/incin}{xupremix/incin}) \hfill \textsl{Rust, Autograd, ONNX, WGPU/CPU, LSP}
+\begin{itemize}
+  \item Architettura modulare in 10 crate (pubblicata su \texttt{crates.io}) che codifica shape, dtype, device e stato dei gradienti nel type system per intercettare errori a tempo di compilazione, supportando anche shape dinamiche validate pre-esecuzione.
+  \item Motore completo con autograd tape, layer neurali (conv, pool, norm, loss), ottimizzatori (AdamW/SGD), backend CPU/WGPU, checkpoint \texttt{safetensors}, importazione grafi ONNX, macro procedurali e telemetria/visualizzazione a plugin (\texttt{incin-viz}).
+  \item Tooling dedicato (\texttt{cargo incin} per diagnostica leggibile e Language Server \texttt{incin-lsp} per hint nell'editor), validazione con vettori di conformità da catalogo canonico, gradcheck alle differenze finite, fuzzing e CI multi-target.
+\end{itemize}
+
+\vspace{0.2ex}
+\noindent\textbf{incin-cpp -- Libreria Tensoriale C++ su LibTorch} (\href{https://github.com/xupremix/incin-cpp}{xupremix/incin-cpp}) \hfill \textsl{C++20/17, LibTorch, Templates, CMake}
+\begin{itemize}
+  \item Porting in C++ moderno sopra \textit{libtorch} con verifica statica di shape, dtype e device tramite template e build CMake, progettato per API pulite e prevenzione degli errori a runtime.
+\end{itemize}
+
+\vspace{0.2ex}
+\noindent\textbf{MOT Benchmark -- Multi-Object Tracking su Flussi Video} \hfill \textsl{Python 3, PyTorch, Computer Vision, PPO}
+\begin{itemize}
+  \item Confronto empirico su sequenze video tra algoritmi classici di \textit{tracking-by-detection} (SORT, OC-SORT, ByteTrack) e un tracker multi-agente basato su Reinforcement Learning (MARLMOT), con valutazione quantitativa delle prestazioni.
+\end{itemize}
+
+\vspace{0.2ex}
+\noindent\textbf{Compositional Image Retrieval -- Deep Learning su Dati Visivi} \hfill \textsl{Python 3, PyTorch, CLIP, pytest, JSON}
+\begin{itemize}
+  \item Progetto in team (3 sviluppatori in parallelo) per recupero di immagini con query composte su CelebA tramite CLIP ViT-B/32 (+3,1 punti R@10 complessivi e +4,6 su query composte rispetto alla baseline), test automatizzati e pipeline riproducibile.
+\end{itemize}
+
+\vspace{0.2ex}
+\noindent\textbf{ASA Autobots -- Sistema Distribuito Multi-Agente} \hfill \textsl{Node.js, Python 3, API REST, WebSocket, PDDL}
+\begin{itemize}
+  \item Co-sviluppo in team dell'architettura di un sistema distribuito per pianificazione e coordinamento in tempo reale, con integrazione di servizi esterni via protocolli di rete e dati strutturati in JSON.
+\end{itemize}
+
+\section{Competenze Tecniche}
+\cvskill{Linguaggi e Paradigmi}{C++ (C++17/20), Python 3, Rust, TypeScript; Programmazione Orientata agli Oggetti (OOP), programmazione di sistema, concorrenza e multithreading}
+\cvskill{Computer Vision e ML}{Computer Vision, elaborazione immagini e video, Multi-Object Tracking, PyTorch, LibTorch, torchvision, ONNX, Scikit-learn, Hugging Face, CUDA C/C++}
+\cvskill{Dati, Database e Protocolli}{Formati dati strutturati (JSON, YAML, XML, CSV), database SQL (SQLite) e NoSQL (Redis), integrazione servizi e protocolli di comunicazione (REST, WebSocket, SSE)}
+\cvskill{Strumenti e Qualità del Codice}{Git, CMake, Linux, Docker, CI/CD, testing automatizzato (pytest, test di conformità, fuzzing), code review e debugging}
+\cvskill{Lingue}{Italiano madrelingua; Inglese Cambridge English B2 First, Grade A (\textbf{livello QCER C1})}
+
+\end{document}

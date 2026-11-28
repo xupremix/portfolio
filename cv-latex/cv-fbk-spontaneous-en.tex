@@ -1,0 +1,79 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{cv-style}
+\geometry{margin=0.48in}
+\hypersetup{
+  pdftitle={CV - Filippo Lollato - FBK Spontaneous Application},
+  pdfauthor={Filippo Lollato}
+}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.15ex}
+\titlespacing*{\section}{0pt}{0.65ex}{0.25ex}
+\setlist[itemize]{leftmargin=*, noitemsep, topsep=1pt, partopsep=0pt}
+\renewcommand{\cvskill}[2]{\noindent\textbf{#1}: #2\\[0.2ex]}
+
+\begin{document}
+
+\name{Filippo Lollato}
+\contact{\href{mailto:filippo@lollato.dev}{filippo@lollato.dev} \enskip\textbullet\enskip \href{https://filippo.lollato.dev}{filippo.lollato.dev} \enskip\textbullet\enskip \href{https://github.com/xupremix}{github.com/xupremix} \enskip\textbullet\enskip Trento, Italy}
+\vspace{-1.2ex}
+
+\section{Profile}
+Computer Science graduate and M.Sc. student in Artificial Intelligence Systems at the University of Trento (Povo), combining strong systems engineering (\textbf{Rust}, \textbf{C++17/20}, \textbf{Python 3}) with hands-on research projects in \textbf{Machine Learning, Computer Vision, NLP, and Automated Planning}. Author of \textit{incin}, an open-source type-safe deep learning framework published on \texttt{crates.io}. Seeking a \textbf{part-time research/software engineering position or a paid internship} at Fondazione Bruno Kessler (FBK)---with openness to M.Sc. thesis integration---across AI, Computer Vision, ML systems, or research software engineering units.
+
+\section{Education}
+\noindent\textbf{M.Sc. in Artificial Intelligence Systems} \hfill \textsl{2025--26 to Present}\\
+\noindent University of Trento \hfill Trento, Italy\\
+\textsl{Coursework \& focus}: Computer Vision, Advanced Computer Vision, Deep Learning, Natural Language Understanding, Reinforcement Learning, Multi-Agent Systems \& Automated Planning.
+
+\vspace{0.25ex}
+\noindent\textbf{B.Sc. in Computer Science} \hfill \textsl{2022--23 -- 2024--25}\\
+\noindent University of Trento \hfill Trento, Italy\\
+\textsl{Relevant coursework}: Systems Programming, Operating Systems, Algorithms \& Data Structures, Computer Architecture, Compilers, Linear Algebra, Probability \& Statistics.
+
+\section{Experience}
+\noindent\textbf{Academic Tutor / Teaching Assistant} \hfill \textsl{2024--25 to Present}\\
+\noindent University of Trento (DISI) \hfill Trento, Italy
+\begin{itemize}
+  \item Tutor undergraduate students in Advanced Programming, Rust, and Compilers (started during the third year of my B.Sc.).
+  \item Review student code, support debugging and compiler-diagnostics analysis, and communicate complex systems concepts clearly.
+\end{itemize}
+
+\section{Selected Research \& Engineering Projects}
+\noindent\textbf{incin -- Type-Safe Deep Learning Framework} (\href{https://github.com/xupremix/incin}{xupremix/incin}) \hfill \textsl{Rust, Autograd, ONNX, WGPU/CPU}
+\begin{itemize}
+  \item Modular 10-crate workspace (published on \texttt{crates.io}) encoding tensor shapes, dtypes, devices, and gradient state into Rust's type system to catch dimensionality bugs at compile time, alongside runtime-validated dynamic shapes.
+  \item Full ML runtime with autograd tape, neural layers (conv, pool, norm, loss), AdamW/SGD optimizers, CPU and WGPU backends, \texttt{safetensors} checkpoints, ONNX graph import, procedural macros, and plugin-based telemetry/visualization (\texttt{incin-viz}).
+  \item Custom developer tooling (\texttt{cargo incin} readable diagnostics and \texttt{incin-lsp} Language Server), backed by canonical-catalog conformance vectors, finite-difference gradchecks, fuzzing, and multi-target CI.
+\end{itemize}
+
+\vspace{0.18ex}
+\noindent\textbf{incin-cpp -- Compile-Time Checked C++ Tensor Library} (\href{https://github.com/xupremix/incin-cpp}{xupremix/incin-cpp}) \hfill \textsl{C++17/20, LibTorch, CMake}
+\begin{itemize}
+  \item Modern C++ sibling of \textit{incin} built on \textit{libtorch}, enforcing tensor shape, dtype, and device checks at compile time via templates and CMake.
+\end{itemize}
+
+\vspace{0.18ex}
+\noindent\textbf{MOT Benchmark -- Multi-Object Tracking} (\href{https://github.com/xupremix/mot-benchmark}{xupremix/mot-benchmark}) \hfill \textsl{Python 3, PyTorch, Computer Vision, PPO}
+\begin{itemize}
+  \item Empirical benchmark on video sequences comparing classical tracking-by-detection baselines (SORT, OC-SORT, ByteTrack) against MARLMOT, a multi-agent PPO tracker with domain-adversarial alignment.
+\end{itemize}
+
+\vspace{0.18ex}
+\noindent\textbf{Compositional Image Retrieval -- Visual Deep Learning} \hfill \textsl{Python 3, PyTorch, CLIP ViT-B/32, pytest}
+\begin{itemize}
+  \item Three-person parallel engineering project on CelebA exploring dynamic and hybrid conditioning for compositional image retrieval (+3.1 R@10 overall and +4.6 on composed queries over baseline), with automated tests and reproducible pipelines.
+\end{itemize}
+
+\vspace{0.18ex}
+\noindent\textbf{ASA Autobots \& Joint NLU Pipeline} \hfill \textsl{Python 3, Node.js, BDI, PDDL, BERT, Hugging Face}
+\begin{itemize}
+  \item \textbf{ASA Autobots}: Co-led a distributed multi-agent delivery system combining BDI agents, an LLM coordinator, and a PDDL planner over REST/WebSocket interfaces. \textbf{NLU}: Trained a joint BERT intent classification (0.9765 accuracy on ATIS) and slot-filling pipeline.
+\end{itemize}
+
+\section{Technical Skills}
+\cvskill{AI, Computer Vision \& ML}{PyTorch, LibTorch, torchvision, Hugging Face, ONNX, Scikit-learn, Multi-Object Tracking, CLIP, Transformers, Reinforcement Learning (PPO), LLM orchestration, RAG, model serving (vLLM, Ollama, ONNX Runtime), quantization (GGUF, AWQ, FP8)}
+\cvskill{Systems \& Languages}{Rust, C++17/20, Python 3, CUDA C/C++, TypeScript, Node.js; OOP, systems programming, multithreading}
+\cvskill{Research Engineering \& Infra}{Linux, Docker, Git, CMake, Cargo, CI/CD, conformance testing, pytest, fuzzing, REST/WebSocket APIs, JSON/YAML/XML, SQL (SQLite), NoSQL (Redis)}
+\cvskill{Languages}{Italian (Native); English --- Cambridge English B2 First, Grade A (\textbf{CEFR C1})}
+
+\end{document}

@@ -92,7 +92,7 @@ function devProjectsPlugin() {
 // https://astro.build/config
 export default defineConfig({
   // Static-first is a hard project constraint: no adapter, no server output.
-  site: 'https://filippolollato.dev',
+  site: 'https://filippo.lollato.dev',
   integrations: [
     icon(), 
     sitemap(),

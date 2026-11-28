@@ -1,0 +1,69 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{cv-style}
+\geometry{margin=0.55in}
+\hypersetup{
+  pdftitle={CV - Filippo Lollato - AI Developer},
+  pdfauthor={Filippo Lollato}
+}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.22ex}
+\titlespacing*{\section}{0pt}{0.85ex}{0.35ex}
+
+\begin{document}
+
+\name{Filippo Lollato}
+\contact{\href{mailto:filippo@lollato.dev}{filippo@lollato.dev} \enskip\textbullet\enskip \href{https://filippo.lollato.dev}{filippo.lollato.dev} \enskip\textbullet\enskip \href{https://github.com/xupremix}{github.com/xupremix} \enskip\textbullet\enskip Trento / Bassano del Grappa, Italia}
+
+\section{Profilo}
+Laureato in Informatica e studente magistrale in Artificial Intelligence Systems presso l'Università di Trento. Forte preparazione metodologica e pratica nell'integrazione di modelli di machine learning, architetture ad agenti e algoritmi per l'ottimizzazione dei percorsi. Solido background in algebra lineare, probabilità, statistica computazionale e ricerca operativa. Esperienza diretta nella progettazione di flussi multi-agente per la logistica e nella realizzazione di framework ML sicuri e performanti. Orientato alla risoluzione analitica di problemi complessi e all'adozione industriale dell'AI in team di prodotto.
+
+\section{Istruzione}
+\noindent\textbf{Laurea Magistrale in Artificial Intelligence Systems} \hfill \textsl{2025--26 a oggi}\\
+\noindent Università di Trento \hfill Trento, Italia\\
+\textsl{Focus}: Modelli e algoritmi di intelligenza artificiale, architetture neurali, automazione decisionale e pianificazione.
+
+\vspace{0.35ex}
+\noindent\textbf{Laurea Triennale in Informatica} \hfill \textsl{2022--23 -- 2024--25}\\
+\noindent Università di Trento \hfill Trento, Italia\\
+\noindent Tesi: \textit{incin}, framework di machine learning in Rust con controlli di forma e invarianti dei tensori a tempo di compilazione.\\
+\textsl{Corsi rilevanti}: Ricerca Operativa e Ottimizzazione, Algoritmi e Strutture Dati, Algebra Lineare, Probabilità e Statistica.
+
+\section{Esperienza}
+\noindent\textbf{Tutor universitario / Assistente alla didattica} \hfill \textsl{2024--25 a oggi}\\
+\noindent Università di Trento \hfill Trento, Italia
+\begin{itemize}
+  \item Tutorato accademico in Programmazione Avanzata, Rust e Compilatori dal terzo anno di laurea triennale.
+  \item Supporto attivo agli studenti nell'analisi dei problemi, debug del codice e scomposizione algoritmica; comprovata attitudine al team-working e alla comunicazione di requisiti tecnici complessi.
+\end{itemize}
+
+\section{Progetti Rilevanti}
+\noindent\textbf{ASA Autobots -- Ottimizzazione dei Percorsi e Consegne Multi-Agente} \hfill \textsl{Python, Node.js, BDI, PDDL, LLM}\\
+\begin{itemize}
+  \item Co-progettazione e sviluppo di un'architettura distribuita per la pianificazione e l'ottimizzazione automatica dei percorsi di consegna merci e logistica.
+  \item Integrazione di pianificazione simbolica/euristica (PDDL), coordinamento tra agenti BDI e modelli linguistici per la gestione in tempo reale di vincoli di carico, finestre temporali e imprevisti di percorso.
+\end{itemize}
+
+\noindent\textbf{MOT Benchmark \& Decision Making} \hfill \textsl{Python, PyTorch, Multi-Object Tracking, PPO}\\
+\begin{itemize}
+  \item Studio comparativo tra algoritmi di tracciamento euristiche classiche (SORT, ByteTrack) e approcci di policy optimization (PPO) con analisi statistica delle prestazioni su serie temporali e flussi video complessi.
+\end{itemize}
+
+\noindent\textbf{incin -- Framework ML e Calcolo Matriciale a Garanzia Statica} \hfill \textsl{Rust, Machine Learning}\\
+\begin{itemize}
+  \item Progettazione di primitive tensoriali con vincoli formali verificati a tempo di compilazione, prevenendo a monte errori di dimensionalità e garantendo la correttezza algebrica dei grafi computazionali.
+\end{itemize}
+
+\noindent\textbf{NLU Pipeline \& Integrazione Modelli} \hfill \textsl{Python, PyTorch, Transformers, Hugging Face}\\
+\begin{itemize}
+  \item Sviluppo di una pipeline end-to-end per l'addestramento e serving di modelli congiunti di classificazione intent (accuratezza 0.9765 su ATIS) e slot filling, integrata tramite interfacce API REST.
+\end{itemize}
+
+\section{Competenze Tecniche}
+\cvskill{Machine Learning \& AI}{Python (PyTorch, TensorFlow, Scikit-learn, Hugging Face), Reinforcement Learning (PPO), fine-tuning, model serving, quantizzazione pesi ed edge inference}
+\cvskill{Ottimizzazione \& Ricerca Operativa}{Ottimizzazione dei percorsi e routing (VRP/TSP), pianificazione euristica e su grafi (PDDL, A*), algoritmi decisionali multi-agente (BDI), modellazione vincolata}
+\cvskill{Matematica Applicata}{Algebra lineare computazionale, calcolo matriciale, probabilità, statistica inferenziale, metodi numerici}
+\cvskill{Ingegneria Software \& Strumenti}{Rust, C++20, Node.js, Linux, Docker, Git, CI/CD, API REST, WebSocket, CMake, Cargo}
+\cvskill{Soft Skill}{Capacità di analisi e modellazione di requisiti di prodotto, problem solving analitico, team-working, organizzazione autonoma}
+\cvskill{Lingue}{Italiano madrelingua; Inglese Cambridge B2 First, Grade A (livello QCER C1)}
+
+\end{document}
