@@ -199,8 +199,8 @@ export const translations: Record<string, Record<Language, string>> = {
   },
   'personal.server.s3.label': { en: 'v3 · Base 802', it: 'v3 · Base 802' },
   'personal.server.s3.caption': {
-    en: 'Moved everything into a quiet be quiet! Silent Base 802 with dual RTX 3060s to run local coding agents and private datasets 24/7 (plus a wine cork wedged between the two GPUs for extra breathing room), with a Supermicro X11SPi-TF upgrade lined up next.',
-    it: "Ho spostato tutto in un silenzioso be quiet! Silent Base 802 con doppia RTX 3060 per far girare agenti di coding e dataset privati 24/7 (con un tappo di sughero tra le due GPU per dare un po' d'aria a quella sopra), con il passaggio alla Supermicro X11SPi-TF già in programma.",
+    en: "Moved everything into a quiet be quiet! Silent Base 802 with dual RTX 3060s to run local coding agents and private datasets 24/7 (plus a wine cork wedged between them so the top card's fans do not sag onto the lower PCB), with a Supermicro X11SPi-TF upgrade lined up next.",
+    it: 'Ho spostato tutto in un silenzioso be quiet! Silent Base 802 con doppia RTX 3060 per far girare agenti di coding e dataset privati 24/7 (con un tappo di sughero tra le due schede per evitare che le ventole di quella sopra tocchino il PCB sotto), con il passaggio alla Supermicro X11SPi-TF già in programma.',
   },
   'contact.eyebrow': { en: 'contact', it: 'contatti' },
   'contact.title': { en: "Let's build something.", it: 'Costruiamo qualcosa insieme.' },
