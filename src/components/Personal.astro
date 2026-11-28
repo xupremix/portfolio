@@ -11,279 +11,228 @@ interface PhotoItem {
   caption: string;
   captionKey: string;
   alt: string;
-  aspectClass?: string;
-  posClass?: string;
 }
 
-const momentPhotos: PhotoItem[] = [
-  {
-    id: 'coast',
-    src: '/images/personal/me-coast.webp',
-    width: 728,
-    height: 1050,
-    label: 'Coastal walk',
-    labelKey: 'personal.me.coast.label',
-    caption: 'Golden hour walk along the volcanic coast.',
-    captionKey: 'personal.me.coast.caption',
-    alt: 'Filippo standing along a coastal walkway at sunset',
-    aspectClass: 'aspect-[3/4]',
-    posClass: 'object-top',
-  },
-  {
-    id: 'sunset',
-    src: '/images/personal/me-sunset.webp',
-    width: 640,
-    height: 640,
-    label: 'Evening cliffs',
-    labelKey: 'personal.me.sunset.label',
-    caption: 'Sunset light over the coast.',
-    captionKey: 'personal.me.sunset.caption',
-    alt: 'Sunset over coastal cliffs and hillside town by the sea',
-    aspectClass: 'aspect-[4/3]',
-    posClass: 'object-center',
-  },
-  {
-    id: 'thesis',
-    src: '/images/personal/me-thesis.webp',
-    width: 675,
-    height: 1200,
-    label: 'BSc thesis · UniTN',
-    labelKey: 'personal.me.thesis.label',
-    caption: 'Defending my BSc thesis on Kindle (now incin) at the University of Trento.',
-    captionKey: 'personal.me.thesis.caption',
-    alt: 'Filippo presenting his Computer Science thesis at the University of Trento',
-    aspectClass: 'aspect-[4/3]',
-    posClass: 'object-[50%_38%]',
-  },
-  {
-    id: 'graduation',
-    src: '/images/personal/me-graduation.webp',
-    width: 900,
-    height: 1200,
-    label: 'Graduation · Trento',
-    labelKey: 'personal.me.grad.label',
-    caption: 'BSc Computer Science graduation day in Trento.',
-    captionKey: 'personal.me.grad.caption',
-    alt: 'Filippo smiling with laurel wreath and flowers on graduation day at the University of Trento',
-    aspectClass: 'aspect-[3/4]',
-    posClass: 'object-top',
-  },
-];
+interface Album {
+  id: 'me' | 'dactyl' | 'server';
+  title: string;
+  titleKey: string;
+  defaultIndex: number;
+  photos: PhotoItem[];
+}
 
-const dactylSteps: PhotoItem[] = [
-  {
-    id: 'dactyl-01',
-    src: '/images/personal/dactyl-01-shell.webp',
-    width: 788,
-    height: 1400,
-    label: '01 · 3D print',
-    labelKey: 'personal.dactyl.s1.label',
-    caption: 'Fresh off the printer: raw curved Dactyl Manuform shell before sanding or inserts.',
-    captionKey: 'personal.dactyl.s1.caption',
-    alt: 'Raw 3D-printed black Dactyl Manuform keyboard half held in hand',
+const albums: Record<Album['id'], Album> = {
+  me: {
+    id: 'me',
+    title: 'A few photos',
+    titleKey: 'personal.album.me',
+    defaultIndex: 0,
+    photos: [
+      {
+        id: 'coast',
+        src: '/images/personal/me-coast.webp',
+        width: 728,
+        height: 1050,
+        label: 'Coastal walk',
+        labelKey: 'personal.me.coast.label',
+        caption: 'Golden hour walk along the volcanic coast.',
+        captionKey: 'personal.me.coast.caption',
+        alt: 'Filippo standing along a coastal walkway at sunset',
+      },
+      {
+        id: 'sunset',
+        src: '/images/personal/me-sunset.webp',
+        width: 640,
+        height: 640,
+        label: 'Evening cliffs',
+        labelKey: 'personal.me.sunset.label',
+        caption: 'Sunset light over the coast.',
+        captionKey: 'personal.me.sunset.caption',
+        alt: 'Sunset over coastal cliffs and hillside town by the sea',
+      },
+      {
+        id: 'thesis',
+        src: '/images/personal/me-thesis.webp',
+        width: 675,
+        height: 1200,
+        label: 'BSc thesis',
+        labelKey: 'personal.me.thesis.label',
+        caption: 'Defending my BSc thesis on Kindle (now incin) at the University of Trento.',
+        captionKey: 'personal.me.thesis.caption',
+        alt: 'Filippo presenting his Computer Science thesis at the University of Trento',
+      },
+      {
+        id: 'graduation',
+        src: '/images/personal/me-graduation.webp',
+        width: 900,
+        height: 1200,
+        label: 'Graduation',
+        labelKey: 'personal.me.grad.label',
+        caption: 'BSc Computer Science graduation day in Trento.',
+        captionKey: 'personal.me.grad.caption',
+        alt: 'Filippo smiling with laurel wreath and flowers on graduation day at the University of Trento',
+      },
+    ],
   },
-  {
-    id: 'dactyl-02',
-    src: '/images/personal/dactyl-02-controllers.webp',
-    width: 788,
-    height: 1400,
-    label: '02 · Controllers',
-    labelKey: 'personal.dactyl.s2.label',
-    caption: 'Testing the split microcontrollers, TRRS link, and a jar of tactile switches on the table.',
-    captionKey: 'personal.dactyl.s2.caption',
-    alt: 'Two split microcontrollers connected by a TRRS cable on a workbench with switches and solder',
+  dactyl: {
+    id: 'dactyl',
+    title: 'Hand-wired Dactyl Manuform',
+    titleKey: 'personal.dactyl.title',
+    defaultIndex: 0,
+    photos: [
+      {
+        id: 'dactyl-01',
+        src: '/images/personal/dactyl-01-shell.webp',
+        width: 788,
+        height: 1400,
+        label: '01 · 3D print',
+        labelKey: 'personal.dactyl.s1.label',
+        caption: 'Fresh off the printer: raw curved Dactyl Manuform shell before sanding or inserts.',
+        captionKey: 'personal.dactyl.s1.caption',
+        alt: 'Raw 3D-printed black Dactyl Manuform keyboard half held in hand',
+      },
+      {
+        id: 'dactyl-02',
+        src: '/images/personal/dactyl-02-controllers.webp',
+        width: 788,
+        height: 1400,
+        label: '02 · Controllers',
+        labelKey: 'personal.dactyl.s2.label',
+        caption: 'Testing the split microcontrollers, TRRS link, and a jar of tactile switches on the table.',
+        captionKey: 'personal.dactyl.s2.caption',
+        alt: 'Two split microcontrollers connected by a TRRS cable on a workbench with switches and solder',
+      },
+      {
+        id: 'dactyl-03',
+        src: '/images/personal/dactyl-03-plates.webp',
+        width: 788,
+        height: 1400,
+        label: '03 · Baseplates',
+        labelKey: 'personal.dactyl.s3.label',
+        caption: 'Custom-cut metal bottom plates with countersunk holes so the halves stay planted on the desk.',
+        captionKey: 'personal.dactyl.s3.caption',
+        alt: 'Two custom laser-cut metal bottom plates for the Dactyl Manuform keyboard',
+      },
+      {
+        id: 'dactyl-04',
+        src: '/images/personal/dactyl-04-handwired.webp',
+        width: 1600,
+        height: 1201,
+        label: '04 · Hand-wired',
+        labelKey: 'personal.dactyl.s4.label',
+        caption: 'Inside the shell: no PCB, just copper-foil rows, individual diodes on every switch, and brass heat-set inserts.',
+        captionKey: 'personal.dactyl.s4.caption',
+        alt: 'Inside view of hand-wired Dactyl Manuform showing copper foil tape rows, diodes, wires, and brass inserts',
+      },
+      {
+        id: 'dactyl-05',
+        src: '/images/personal/dactyl-05-finished.webp',
+        width: 1600,
+        height: 720,
+        label: '05 · Finished',
+        labelKey: 'personal.dactyl.s5.label',
+        caption: 'Finished split board packed into a padded travel case so I can carry it between home and university.',
+        captionKey: 'personal.dactyl.s5.caption',
+        alt: 'Completed split Dactyl Manuform keyboard packed neatly inside a travel case',
+      },
+    ],
   },
-  {
-    id: 'dactyl-03',
-    src: '/images/personal/dactyl-03-plates.webp',
-    width: 788,
-    height: 1400,
-    label: '03 · Baseplates',
-    labelKey: 'personal.dactyl.s3.label',
-    caption: 'Custom-cut metal bottom plates with countersunk holes so the halves stay planted on the desk.',
-    captionKey: 'personal.dactyl.s3.caption',
-    alt: 'Two custom laser-cut metal bottom plates for the Dactyl Manuform keyboard',
+  server: {
+    id: 'server',
+    title: 'Home AI server',
+    titleKey: 'personal.server.title',
+    defaultIndex: 0,
+    photos: [
+      {
+        id: 'server-01',
+        src: '/images/personal/server-01-v100.webp',
+        width: 1294,
+        height: 1400,
+        label: 'v1 · Tesla V100',
+        labelKey: 'personal.server.s1.label',
+        caption: 'First attempt: fitting a passively cooled datacenter NVIDIA Tesla V100 with a 3D-printed blower shroud into an ATX case.',
+        captionKey: 'personal.server.s1.caption',
+        alt: 'First home server build with an NVIDIA Tesla V100 and green 3D-printed blower adapter inside an ATX case',
+      },
+      {
+        id: 'server-02',
+        src: '/images/personal/server-02-openframe.webp',
+        width: 1400,
+        height: 1360,
+        label: 'v2 · Open frame',
+        labelKey: 'personal.server.s2.label',
+        caption: 'Moved to a Xeon server motherboard inside a stripped open frame while dialing in power and thermals.',
+        captionKey: 'personal.server.s2.caption',
+        alt: 'Second server prototype using an open white chassis with a Xeon server board and NVIDIA Tesla V100',
+      },
+      {
+        id: 'server-03',
+        src: '/images/personal/server-03-dual-rtx.webp',
+        width: 1600,
+        height: 1201,
+        label: 'v3 · Base 802',
+        labelKey: 'personal.server.s3.label',
+        caption: 'Current setup in a be quiet! Silent Base 802: ASUS Z10PA-U8 server board, dual RTX 3060s, and clean airflow (ready for the upcoming X11SPi-TF swap).',
+        captionKey: 'personal.server.s3.caption',
+        alt: 'Clean home server build inside a black be quiet! Silent Base 802 case with dual ZOTAC RTX 3060 GPUs and tower cooler',
+      },
+    ],
   },
-  {
-    id: 'dactyl-04',
-    src: '/images/personal/dactyl-04-handwired.webp',
-    width: 1600,
-    height: 1201,
-    label: '04 · Hand-wired',
-    labelKey: 'personal.dactyl.s4.label',
-    caption: 'Inside the shell: no PCB, just copper-foil rows, individual diodes on every switch, and brass heat-set inserts.',
-    captionKey: 'personal.dactyl.s4.caption',
-    alt: 'Inside view of hand-wired Dactyl Manuform showing copper foil tape rows, diodes, wires, and brass inserts',
-  },
-  {
-    id: 'dactyl-05',
-    src: '/images/personal/dactyl-05-finished.webp',
-    width: 1600,
-    height: 720,
-    label: '05 · Daily driver',
-    labelKey: 'personal.dactyl.s5.label',
-    caption: 'Finished split board packed into a padded travel case so I can carry it between home and university.',
-    captionKey: 'personal.dactyl.s5.caption',
-    alt: 'Completed split Dactyl Manuform keyboard packed neatly inside a travel case',
-  },
-];
-
-const serverSteps: PhotoItem[] = [
-  {
-    id: 'server-01',
-    src: '/images/personal/server-01-v100.webp',
-    width: 1294,
-    height: 1400,
-    label: 'v1 · Tesla V100',
-    labelKey: 'personal.server.s1.label',
-    caption: 'First attempt: fitting a passively cooled datacenter NVIDIA Tesla V100 with a 3D-printed blower shroud into an ATX case.',
-    captionKey: 'personal.server.s1.caption',
-    alt: 'First home server build with an NVIDIA Tesla V100 and green 3D-printed blower adapter inside an ATX case',
-  },
-  {
-    id: 'server-02',
-    src: '/images/personal/server-02-openframe.webp',
-    width: 1400,
-    height: 1360,
-    label: 'v2 · Open frame',
-    labelKey: 'personal.server.s2.label',
-    caption: 'Moved to a Xeon server motherboard inside a stripped open frame while dialing in power and thermals.',
-    captionKey: 'personal.server.s2.caption',
-    alt: 'Second server prototype using an open white chassis with a Xeon server board and NVIDIA Tesla V100',
-  },
-  {
-    id: 'server-03',
-    src: '/images/personal/server-03-dual-rtx.webp',
-    width: 1600,
-    height: 1201,
-    label: 'v3 · Base 802',
-    labelKey: 'personal.server.s3.label',
-    caption: 'Current setup in a be quiet! Silent Base 802: ASUS Z10PA-U8 server board, dual RTX 3060s, and clean airflow (ready for the upcoming X11SPi-TF swap).',
-    captionKey: 'personal.server.s3.caption',
-    alt: 'Clean home server build inside a black be quiet! Silent Base 802 case with dual ZOTAC RTX 3060 GPUs and tower cooler',
-  },
-];
-
-const allLightboxPhotos = [...momentPhotos, ...dactylSteps, ...serverSteps];
-const defaultDactylIndex = 4; // Finished board first, trace 01 -> 05 below
-const defaultServerIndex = 2; // Final dual-RTX build first, trace v1 -> v3 below
+};
 ---
 
 <section id="personal" aria-labelledby="personal-heading" class="border-t border-border/40 bg-mantle/20 px-lg py-3xl md:px-xl">
   <div class="mx-auto max-w-[72rem]">
-    <!-- ── 1. Natural About Me + Moments Collage ───────────────── -->
-    <div class="grid grid-cols-1 items-start gap-2xl lg:grid-cols-12">
-      <div class="reveal lg:col-span-5 lg:sticky lg:top-24">
+    <!-- ── 1. Compact, understated About Me intro + opt-in photos ── -->
+    <div class="reveal grid grid-cols-1 items-end gap-xl lg:grid-cols-12">
+      <div class="lg:col-span-8">
         <p class="section-eyebrow" data-i18n="personal.eyebrow">about me</p>
         <h2 id="personal-heading" class="gradient-text mt-sm inline-block text-display font-semibold" data-i18n="personal.title">
           Outside the coursework
         </h2>
 
-        <div class="mt-lg space-y-md text-body leading-relaxed text-subtext">
+        <div class="mt-md max-w-[44rem] space-y-sm text-body leading-relaxed text-subtext">
           <p data-i18n="personal.intro.p1">
-            Between my MSc in Trento and home in Bassano del Grappa, I like building things I can actually put on a desk, from hand-wiring a split keyboard with no PCB to piecing together a quiet home server to run models locally.
+            Between my MSc in Trento and home in Bassano del Grappa, I like building things I can actually put on a desk, from hand-wiring a split keyboard with no PCB to putting together a home server for local models and experiments.
           </p>
           <p data-i18n="personal.intro.p2">
-            When I step away from code, I go running to clear my head and spend time outdoors, whether that's trails around Trentino or coastal walks when I travel.
+            Away from the screen, I go running to clear my head and spend time outdoors, whether that is trails around Trentino or coastal walks when I travel.
           </p>
         </div>
+      </div>
 
-        <dl class="mt-xl grid grid-cols-2 gap-md border-t border-border/50 pt-lg font-mono text-xs">
+      <div class="flex flex-col gap-md border-t border-border/50 pt-md lg:col-span-4 lg:items-end lg:border-t-0 lg:pt-0">
+        <dl class="flex flex-wrap gap-x-lg gap-y-xs font-mono text-xs lg:justify-end lg:text-right">
           <div>
             <dt class="text-subtext/70" data-i18n="personal.meta.basedLabel">Based in</dt>
-            <dd class="mt-xs text-text">Trento · Bassano</dd>
+            <dd class="mt-0.5 text-text">Trento · Bassano</dd>
           </div>
           <div>
             <dt class="text-subtext/70" data-i18n="personal.meta.offlineLabel">Away from keyboard</dt>
-            <dd class="mt-xs text-text" data-i18n="personal.meta.offlineValue">Running · Travel · Hardware</dd>
+            <dd class="mt-0.5 text-text" data-i18n="personal.meta.offlineValue">Running · Outdoors · Hardware</dd>
           </div>
         </dl>
-      </div>
 
-      <!-- Editorial 2-column staggered photo mosaic -->
-      <div class="reveal grid grid-cols-2 gap-md lg:col-span-7" data-delay="1">
-        <div class="flex flex-col gap-md">
-          {[momentPhotos[0], momentPhotos[1]].map((photo) => {
-            const lbIdx = allLightboxPhotos.findIndex((p) => p.id === photo.id);
-            return (
-              <button
-                type="button"
-                class="photo-tile group relative overflow-hidden rounded-[var(--radius-card)] border border-border/70 bg-crust text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
-                data-lightbox-open={String(lbIdx)}
-                aria-label={photo.caption}
-              >
-                <img
-                  src={photo.src}
-                  alt={photo.alt}
-                  width={photo.width}
-                  height={photo.height}
-                  loading="lazy"
-                  decoding="async"
-                  class:list={[
-                    'w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]',
-                    photo.aspectClass,
-                    photo.posClass,
-                  ]}
-                />
-                <span class="photo-scrim pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-sm px-sm py-sm md:px-md">
-                  <span class="font-mono text-[11px] text-text/95 drop-shadow-sm" data-i18n={photo.labelKey}>
-                    {photo.label}
-                  </span>
-                  <span class="shrink-0 rounded-full bg-crust/70 p-1.5 text-subtext opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
-                    <Icon name="lucide:maximize-2" width={12} height={12} aria-hidden="true" />
-                  </span>
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        <div class="flex flex-col gap-md sm:mt-8">
-          {[momentPhotos[2], momentPhotos[3]].map((photo) => {
-            const lbIdx = allLightboxPhotos.findIndex((p) => p.id === photo.id);
-            return (
-              <button
-                type="button"
-                class="photo-tile group relative overflow-hidden rounded-[var(--radius-card)] border border-border/70 bg-crust text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
-                data-lightbox-open={String(lbIdx)}
-                aria-label={photo.caption}
-              >
-                <img
-                  src={photo.src}
-                  alt={photo.alt}
-                  width={photo.width}
-                  height={photo.height}
-                  loading="lazy"
-                  decoding="async"
-                  class:list={[
-                    'w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]',
-                    photo.aspectClass,
-                    photo.posClass,
-                  ]}
-                />
-                <span class="photo-scrim pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-sm px-sm py-sm md:px-md">
-                  <span class="font-mono text-[11px] text-text/95 drop-shadow-sm" data-i18n={photo.labelKey}>
-                    {photo.label}
-                  </span>
-                  <span class="shrink-0 rounded-full bg-crust/70 p-1.5 text-subtext opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
-                    <Icon name="lucide:maximize-2" width={12} height={12} aria-hidden="true" />
-                  </span>
-                </span>
-              </button>
-            );
-          })}
-        </div>
+        <button
+          type="button"
+          data-open-album="me"
+          class="gallery-trigger inline-flex w-fit items-center gap-sm rounded-[var(--radius-control)] border border-border bg-mantle/80 px-md py-sm font-mono text-xs text-text transition-colors hover:border-accent/50 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
+        >
+          <Icon name="lucide:images" width={15} height={15} aria-hidden="true" />
+          <span data-i18n="personal.me.openBtn">View a few photos (4)</span>
+        </button>
       </div>
     </div>
 
-    <!-- ── 2. Side Project: Hand-Wired Dactyl Manuform ─────────── -->
-    <div class="mt-3xl border-t border-border/40 pt-3xl">
-      <div class="grid grid-cols-1 items-center gap-2xl lg:grid-cols-12">
-        <div class="reveal lg:col-span-5">
+    <!-- ── 2. Hardware Side Projects (clean, scannable, opt-in galleries) ── -->
+    <div class="mt-2xl grid grid-cols-1 gap-lg md:grid-cols-2">
+      <!-- Dactyl Manuform -->
+      <article class="side-card reveal flex flex-col justify-between rounded-[var(--radius-card)] border border-border/70 bg-mantle/70 p-lg" data-delay="1">
+        <div>
           <p class="font-mono text-xs uppercase tracking-[0.12em] text-peach" data-i18n="personal.dactyl.kicker">
             side project · hardware
           </p>
-          <h3 class="mt-sm text-heading font-semibold text-text" data-i18n="personal.dactyl.title">
+          <h3 class="mt-sm text-title font-semibold text-text" data-i18n="personal.dactyl.title">
             Hand-wired Dactyl Manuform
           </h3>
           <div class="mt-md space-y-sm text-body leading-relaxed text-subtext">
@@ -294,244 +243,102 @@ const defaultServerIndex = 2; // Final dual-RTX build first, trace v1 -> v3 belo
               Every switch and diode is hand-wired into a matrix with copper-foil rows, finished with heat-set brass inserts, custom-cut metal bottom plates for weight, and dual microcontrollers running a custom layout. It folds neatly into a small travel case.
             </p>
           </div>
+        </div>
 
-          <ul class="mt-lg space-y-xs border-t border-border/50 pt-md font-mono text-xs text-subtext">
-            <li class="flex items-center gap-sm">
+        <div class="mt-lg border-t border-border/50 pt-md">
+          <ul class="space-y-xs font-mono text-xs text-subtext">
+            <li class="flex items-start gap-sm">
               <span class="text-peach">→</span>
               <span data-i18n="personal.dactyl.spec1">No PCB · hand-wired copper-foil diode matrix</span>
             </li>
-            <li class="flex items-center gap-sm">
+            <li class="flex items-start gap-sm">
               <span class="text-peach">→</span>
-              <span data-i18n="personal.dactyl.spec2">3D-printed shell, brass inserts & laser-cut metal baseplates</span>
+              <span data-i18n="personal.dactyl.spec2">3D-printed shell, brass inserts &amp; metal baseplates</span>
             </li>
-            <li class="flex items-center gap-sm">
+            <li class="flex items-start gap-sm">
               <span class="text-peach">→</span>
               <span data-i18n="personal.dactyl.spec3">Dual split microcontrollers · custom QMK keymap</span>
             </li>
           </ul>
+
+          <button
+            type="button"
+            data-open-album="dactyl"
+            class="gallery-trigger mt-lg inline-flex items-center gap-sm rounded-[var(--radius-control)] border border-border bg-base/70 px-md py-sm font-mono text-xs text-text transition-colors hover:border-peach/60 hover:text-peach focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
+          >
+            <Icon name="lucide:images" width={15} height={15} aria-hidden="true" />
+            <span data-i18n="personal.dactyl.openBtn">See build progression (5 photos)</span>
+          </button>
         </div>
+      </article>
 
-        <!-- Interactive 5-step build progression -->
-        <div class="reveal lg:col-span-7" data-delay="1" data-gallery="dactyl">
-          <div class="overflow-hidden rounded-[var(--radius-card)] border border-border/70 bg-crust">
-            <button
-              type="button"
-              class="group relative block aspect-[4/3] w-full overflow-hidden bg-crust focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent/70 sm:aspect-[16/10]"
-              data-stage-open
-              data-lightbox-open={String(allLightboxPhotos.findIndex((p) => p.id === dactylSteps[defaultDactylIndex].id))}
-              aria-label="Open full-size build photo"
-            >
-              <img
-                data-stage-img
-                src={dactylSteps[defaultDactylIndex].src}
-                alt={dactylSteps[defaultDactylIndex].alt}
-                width={dactylSteps[defaultDactylIndex].width}
-                height={dactylSteps[defaultDactylIndex].height}
-                loading="lazy"
-                decoding="async"
-                class="h-full w-full object-contain transition-opacity duration-200"
-              />
-              <span class="pointer-events-none absolute top-sm right-sm inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-crust/80 px-sm py-1 font-mono text-[11px] text-subtext backdrop-blur-sm transition-colors group-hover:border-accent/50 group-hover:text-text">
-                <Icon name="lucide:maximize-2" width={11} height={11} aria-hidden="true" />
-                <span data-i18n="personal.zoom">Zoom</span>
-              </span>
-            </button>
-
-            <div class="flex items-baseline justify-between gap-md border-t border-border/50 bg-mantle/80 px-md py-sm">
-              <p
-                data-stage-caption
-                data-i18n={dactylSteps[defaultDactylIndex].captionKey}
-                class="text-label text-subtext"
-              >
-                {dactylSteps[defaultDactylIndex].caption}
-              </p>
-              <span data-stage-counter class="shrink-0 font-mono text-xs text-subtext/70">
-                05 / 05
-              </span>
-            </div>
-          </div>
-
-          <!-- Step strip -->
-          <div class="mt-sm grid grid-cols-5 gap-xs sm:gap-sm" role="tablist" aria-label="Dactyl Manuform build steps">
-            {dactylSteps.map((step, idx) => {
-              const lbIdx = allLightboxPhotos.findIndex((p) => p.id === step.id);
-              const isActive = idx === defaultDactylIndex;
-              return (
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={String(isActive)}
-                  data-step-btn
-                  data-src={step.src}
-                  data-alt={step.alt}
-                  data-width={String(step.width)}
-                  data-height={String(step.height)}
-                  data-caption-key={step.captionKey}
-                  data-caption-fallback={step.caption}
-                  data-counter={`${String(idx + 1).padStart(2, '0')} / 05`}
-                  data-lb-idx={String(lbIdx)}
-                  class:list={[
-                    'step-thumb group relative overflow-hidden rounded-[var(--radius-control)] border bg-crust text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70',
-                    isActive ? 'is-active border-accent' : 'border-border/60 opacity-75 hover:opacity-100 hover:border-border',
-                  ]}
-                >
-                  <img
-                    src={step.src}
-                    alt=""
-                    width={step.width}
-                    height={step.height}
-                    loading="lazy"
-                    decoding="async"
-                    class="aspect-[4/3] w-full object-cover"
-                  />
-                  <span class="block truncate bg-mantle/90 px-1.5 py-1 font-mono text-[10px] text-subtext group-[.is-active]:text-text">
-                    <span class="sm:hidden">{String(idx + 1).padStart(2, '0')}</span>
-                    <span class="hidden sm:inline" data-i18n={step.labelKey}>{step.label}</span>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ── 3. Side Project: Home AI Server Evolution ───────────── -->
-    <div class="mt-3xl border-t border-border/40 pt-3xl">
-      <div class="grid grid-cols-1 items-center gap-2xl lg:grid-cols-12">
-        <!-- Interactive 3-stage evolution (left on desktop for visual rhythm) -->
-        <div class="reveal order-2 lg:order-1 lg:col-span-7" data-delay="1" data-gallery="server">
-          <div class="overflow-hidden rounded-[var(--radius-card)] border border-border/70 bg-crust">
-            <button
-              type="button"
-              class="group relative block aspect-[4/3] w-full overflow-hidden bg-crust focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent/70 sm:aspect-[16/10]"
-              data-stage-open
-              data-lightbox-open={String(allLightboxPhotos.findIndex((p) => p.id === serverSteps[defaultServerIndex].id))}
-              aria-label="Open full-size server photo"
-            >
-              <img
-                data-stage-img
-                src={serverSteps[defaultServerIndex].src}
-                alt={serverSteps[defaultServerIndex].alt}
-                width={serverSteps[defaultServerIndex].width}
-                height={serverSteps[defaultServerIndex].height}
-                loading="lazy"
-                decoding="async"
-                class="h-full w-full object-contain transition-opacity duration-200"
-              />
-              <span class="pointer-events-none absolute top-sm right-sm inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-crust/80 px-sm py-1 font-mono text-[11px] text-subtext backdrop-blur-sm transition-colors group-hover:border-accent/50 group-hover:text-text">
-                <Icon name="lucide:maximize-2" width={11} height={11} aria-hidden="true" />
-                <span data-i18n="personal.zoom">Zoom</span>
-              </span>
-            </button>
-
-            <div class="flex items-baseline justify-between gap-md border-t border-border/50 bg-mantle/80 px-md py-sm">
-              <p
-                data-stage-caption
-                data-i18n={serverSteps[defaultServerIndex].captionKey}
-                class="text-label text-subtext"
-              >
-                {serverSteps[defaultServerIndex].caption}
-              </p>
-              <span data-stage-counter class="shrink-0 font-mono text-xs text-subtext/70">
-                03 / 03
-              </span>
-            </div>
-          </div>
-
-          <div class="mt-sm grid grid-cols-3 gap-sm" role="tablist" aria-label="Home server build iterations">
-            {serverSteps.map((step, idx) => {
-              const lbIdx = allLightboxPhotos.findIndex((p) => p.id === step.id);
-              const isActive = idx === defaultServerIndex;
-              return (
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={String(isActive)}
-                  data-step-btn
-                  data-src={step.src}
-                  data-alt={step.alt}
-                  data-width={String(step.width)}
-                  data-height={String(step.height)}
-                  data-caption-key={step.captionKey}
-                  data-caption-fallback={step.caption}
-                  data-counter={`${String(idx + 1).padStart(2, '0')} / 03`}
-                  data-lb-idx={String(lbIdx)}
-                  class:list={[
-                    'step-thumb group relative overflow-hidden rounded-[var(--radius-control)] border bg-crust text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70',
-                    isActive ? 'is-active border-accent' : 'border-border/60 opacity-75 hover:opacity-100 hover:border-border',
-                  ]}
-                >
-                  <img
-                    src={step.src}
-                    alt=""
-                    width={step.width}
-                    height={step.height}
-                    loading="lazy"
-                    decoding="async"
-                    class="aspect-[16/10] w-full object-cover"
-                  />
-                  <span
-                    class="block truncate bg-mantle/90 px-2 py-1 font-mono text-[11px] text-subtext group-[.is-active]:text-text"
-                    data-i18n={step.labelKey}
-                  >
-                    {step.label}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div class="reveal order-1 lg:order-2 lg:col-span-5">
+      <!-- Home AI Server -->
+      <article class="side-card reveal flex flex-col justify-between rounded-[var(--radius-card)] border border-border/70 bg-mantle/70 p-lg" data-delay="2">
+        <div>
           <p class="font-mono text-xs uppercase tracking-[0.12em] text-blue" data-i18n="personal.server.kicker">
             side project · home server
           </p>
-          <h3 class="mt-sm text-heading font-semibold text-text" data-i18n="personal.server.title">
-            A home AI server, built in iterations
+          <h3 class="mt-sm text-title font-semibold text-text" data-i18n="personal.server.title">
+            Home AI server
           </h3>
           <div class="mt-md space-y-sm text-body leading-relaxed text-subtext">
             <p data-i18n="personal.server.p1">
-              What started as wanting to run open-weight LLMs locally turned into a fun hardware rabbit hole: first fitting a passively cooled datacenter Tesla V100 (with a 3D-printed blower adapter) into a regular ATX case, then prototyping on a gutted open frame.
+              Started out of curiosity to see how open-weight models actually work under the hood and connect them to my home dashboard and MCP tools. It evolved into running local coding agents and testing older datacenter GPUs like a passively cooled Tesla V100 to compare their hardware quirks and serving tricks against consumer cards.
             </p>
             <p data-i18n="personal.server.p2">
-              It grew into an ASUS Z10PA-U8 Xeon build with dual RTX 3060s inside a be quiet! Silent Base 802, running local LLM inference, self-hosted services, and remote dev sandboxes. Next up is migrating the internals to a Supermicro X11SPi-TF inside the same Silent Base 802.
+              Having local compute also lets me work on private project datasets that cannot be put online or sent to third-party agents that collect telemetry or refuse tasks. It currently runs on an ASUS Z10PA-U8 with dual RTX 3060s in a be quiet! Silent Base 802, with a move to a Supermicro X11SPi-TF up next in the same case.
             </p>
           </div>
+        </div>
 
-          <ul class="mt-lg space-y-xs border-t border-border/50 pt-md font-mono text-xs text-subtext">
-            <li class="flex items-center gap-sm">
+        <div class="mt-lg border-t border-border/50 pt-md">
+          <ul class="space-y-xs font-mono text-xs text-subtext">
+            <li class="flex items-start gap-sm">
               <span class="text-blue">→</span>
               <span data-i18n="personal.server.spec1">ASUS Z10PA-U8 → next: Supermicro X11SPi-TF</span>
             </li>
-            <li class="flex items-center gap-sm">
+            <li class="flex items-start gap-sm">
               <span class="text-blue">→</span>
               <span data-i18n="personal.server.spec2">be quiet! Silent Base 802 · Dual RTX 3060 (24 GB VRAM)</span>
             </li>
-            <li class="flex items-center gap-sm">
+            <li class="flex items-start gap-sm">
               <span class="text-blue">→</span>
-              <span data-i18n="personal.server.spec3">Local LLMs, WireGuard &amp; remote dev sandboxes</span>
+              <span data-i18n="personal.server.spec3">Local coding agents, MCP tools &amp; private datasets</span>
             </li>
           </ul>
+
+          <button
+            type="button"
+            data-open-album="server"
+            class="gallery-trigger mt-lg inline-flex items-center gap-sm rounded-[var(--radius-control)] border border-border bg-base/70 px-md py-sm font-mono text-xs text-text transition-colors hover:border-blue/60 hover:text-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
+          >
+            <Icon name="lucide:images" width={15} height={15} aria-hidden="true" />
+            <span data-i18n="personal.server.openBtn">See build iterations (3 photos)</span>
+          </button>
         </div>
-      </div>
+      </article>
     </div>
   </div>
 
-  <!-- ── Native Modal Lightbox (<dialog>) ──────────────────────── -->
+  <!-- ── Opt-in Scoped Photo Gallery (<dialog>) ────────────────── -->
   <dialog
-    id="personal-lightbox"
+    id="personal-gallery"
     closedby="any"
-    aria-labelledby="lightbox-caption"
-    class="personal-lightbox"
+    aria-labelledby="gallery-title"
+    class="personal-gallery"
   >
     <div class="flex h-full max-h-[92dvh] flex-col bg-crust">
+      <!-- Top bar -->
       <div class="flex items-center justify-between gap-md border-b border-border/60 bg-mantle px-md py-sm">
-        <span id="lightbox-counter" class="font-mono text-xs text-subtext">1 / 12</span>
-        <div class="flex items-center gap-xs">
+        <div class="flex min-w-0 items-baseline gap-sm">
+          <h1 id="gallery-title" class="truncate text-label font-semibold text-text"></h1>
+          <span id="gallery-counter" class="shrink-0 font-mono text-xs text-subtext">1 / 1</span>
+        </div>
+
+        <div class="flex shrink-0 items-center gap-xs">
           <button
             type="button"
-            id="lightbox-prev"
+            id="gallery-prev"
             aria-label="Previous photo"
             class="flex h-8 w-8 items-center justify-center rounded-[var(--radius-control)] border border-border/70 text-subtext transition-colors hover:border-accent/50 hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
           >
@@ -539,7 +346,7 @@ const defaultServerIndex = 2; // Final dual-RTX build first, trace v1 -> v3 belo
           </button>
           <button
             type="button"
-            id="lightbox-next"
+            id="gallery-next"
             aria-label="Next photo"
             class="flex h-8 w-8 items-center justify-center rounded-[var(--radius-control)] border border-border/70 text-subtext transition-colors hover:border-accent/50 hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
           >
@@ -549,7 +356,7 @@ const defaultServerIndex = 2; // Final dual-RTX build first, trace v1 -> v3 belo
             <button
               type="submit"
               autofocus
-              aria-label="Close photo viewer"
+              aria-label="Close photo gallery"
               class="ml-xs flex h-8 w-8 items-center justify-center rounded-[var(--radius-control)] border border-border/70 text-subtext transition-colors hover:border-accent/50 hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
             >
               <Icon name="lucide:x" width={16} height={16} aria-hidden="true" />
@@ -558,37 +365,44 @@ const defaultServerIndex = 2; // Final dual-RTX build first, trace v1 -> v3 belo
         </div>
       </div>
 
+      <!-- Main image stage -->
       <div class="flex min-h-0 flex-1 items-center justify-center overflow-hidden p-md">
         <img
-          id="lightbox-img"
+          id="gallery-img"
           src=""
           alt=""
-          class="max-h-[76dvh] max-w-full rounded-[6px] object-contain"
+          class="max-h-[64dvh] max-w-full rounded-[6px] object-contain"
         />
       </div>
 
+      <!-- Caption + step thumbnails -->
       <div class="border-t border-border/60 bg-mantle px-md py-sm">
-        <h1 id="lightbox-caption" class="text-label font-normal text-text"></h1>
+        <p id="gallery-caption" class="text-label text-subtext"></p>
+        <div
+          id="gallery-thumbs"
+          class="mt-sm flex gap-xs overflow-x-auto pb-0.5"
+          role="tablist"
+          aria-label="Album photos"
+        ></div>
       </div>
     </div>
   </dialog>
 </section>
 
 <style>
-  .photo-scrim {
-    background: linear-gradient(to top, rgb(17 17 27 / 0.88) 0%, rgb(17 17 27 / 0.45) 55%, transparent 100%);
+  .side-card {
+    transition: border-color 220ms ease, background-color 220ms ease;
   }
-
-  .step-thumb.is-active {
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-accent) 55%, transparent);
+  .side-card:hover {
+    border-color: color-mix(in srgb, var(--color-accent) 28%, var(--color-border));
   }
 
   /* Native modal scroll containment (modern-web-guidance) */
-  dialog.personal-lightbox:modal {
+  dialog.personal-gallery:modal {
     overscroll-behavior: contain;
-    max-width: min(94vw, 1080px);
+    max-width: min(94vw, 980px);
   }
-  dialog.personal-lightbox::backdrop {
+  dialog.personal-gallery::backdrop {
     overflow: hidden;
     overscroll-behavior: contain;
     background: rgb(10 10 18 / 0.84);
@@ -596,136 +410,149 @@ const defaultServerIndex = 2; // Final dual-RTX build first, trace v1 -> v3 belo
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .photo-tile img {
-      transition: none;
-    }
-    .photo-tile:hover img {
-      transform: none;
-    }
+    .side-card { transition: none; }
   }
 </style>
 
-<script define:vars={{ allLightboxPhotos }}>
-  // Pass photo manifest cleanly via global-safe dataset/module closure
-  window.__personalPhotos = allLightboxPhotos;
+<script define:vars={{ albums }}>
+  window.__personalAlbums = albums;
 </script>
 
 <script>
   import { translations, type Language } from '../i18n';
 
-  interface LightboxPhoto {
+  interface PhotoItem {
     id: string;
     src: string;
-    alt: string;
+    width: number;
+    height: number;
+    label: string;
+    labelKey: string;
     caption: string;
     captionKey: string;
+    alt: string;
   }
 
-  const photos: LightboxPhoto[] = (window as unknown as { __personalPhotos?: LightboxPhoto[] }).__personalPhotos ?? [];
+  interface Album {
+    id: string;
+    title: string;
+    titleKey: string;
+    defaultIndex: number;
+    photos: PhotoItem[];
+  }
+
+  const albumMap: Record<string, Album> =
+    (window as unknown as { __personalAlbums?: Record<string, Album> }).__personalAlbums ?? {};
+
+  const dialog = document.querySelector<HTMLDialogElement>('#personal-gallery');
+  const gTitle = document.querySelector<HTMLElement>('#gallery-title');
+  const gCounter = document.querySelector<HTMLElement>('#gallery-counter');
+  const gImg = document.querySelector<HTMLImageElement>('#gallery-img');
+  const gCaption = document.querySelector<HTMLElement>('#gallery-caption');
+  const gThumbs = document.querySelector<HTMLElement>('#gallery-thumbs');
+  const gPrev = document.querySelector<HTMLButtonElement>('#gallery-prev');
+  const gNext = document.querySelector<HTMLButtonElement>('#gallery-next');
+
+  let activeAlbum: Album | null = null;
+  let activeIndex = 0;
 
   function currentLang(): Language {
     return document.documentElement.lang === 'it' ? 'it' : 'en';
   }
 
-  function translate(key: string, fallback: string): string {
+  function t(key: string, fallback: string): string {
     return translations[key]?.[currentLang()] ?? fallback;
   }
 
-  // ── 1. Interactive step-progression galleries (Dactyl & Server) ──
-  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((gallery) => {
-    const stageImg = gallery.querySelector<HTMLImageElement>('[data-stage-img]');
-    const stageOpen = gallery.querySelector<HTMLButtonElement>('[data-stage-open]');
-    const stageCaption = gallery.querySelector<HTMLElement>('[data-stage-caption]');
-    const stageCounter = gallery.querySelector<HTMLElement>('[data-stage-counter]');
-    const buttons = Array.from(gallery.querySelectorAll<HTMLButtonElement>('[data-step-btn]'));
+  function renderFrame(index: number) {
+    if (!activeAlbum || !activeAlbum.photos.length) return;
+    const total = activeAlbum.photos.length;
+    activeIndex = (index + total) % total;
+    const item = activeAlbum.photos[activeIndex];
 
-    function selectStep(btn: HTMLButtonElement) {
-      const src = btn.dataset.src ?? '';
-      const alt = btn.dataset.alt ?? '';
-      const width = btn.dataset.width ?? '';
-      const height = btn.dataset.height ?? '';
-      const captionKey = btn.dataset.captionKey ?? '';
-      const captionFallback = btn.dataset.captionFallback ?? '';
-      const counter = btn.dataset.counter ?? '';
-      const lbIdx = btn.dataset.lbIdx ?? '0';
-
-      if (stageImg && stageImg.getAttribute('src') !== src) {
-        stageImg.src = src;
-        stageImg.alt = alt;
-        if (width) stageImg.setAttribute('width', width);
-        if (height) stageImg.setAttribute('height', height);
-      }
-      if (stageOpen) {
-        stageOpen.dataset.lightboxOpen = lbIdx;
-      }
-      if (stageCaption) {
-        stageCaption.dataset.i18n = captionKey;
-        stageCaption.textContent = translate(captionKey, captionFallback);
-      }
-      if (stageCounter) {
-        stageCounter.textContent = counter;
-      }
-
-      buttons.forEach((b) => {
-        const active = b === btn;
-        b.setAttribute('aria-selected', String(active));
-        b.classList.toggle('is-active', active);
-        b.classList.toggle('border-accent', active);
-        b.classList.toggle('border-border/60', !active);
-        b.classList.toggle('opacity-75', !active);
+    if (gImg) {
+      gImg.src = item.src;
+      gImg.alt = item.alt;
+      gImg.setAttribute('width', String(item.width));
+      gImg.setAttribute('height', String(item.height));
+    }
+    if (gCaption) {
+      gCaption.dataset.i18n = item.captionKey;
+      gCaption.textContent = t(item.captionKey, item.caption);
+    }
+    if (gCounter) {
+      gCounter.textContent = `${activeIndex + 1} / ${total}`;
+    }
+    if (gThumbs) {
+      Array.from(gThumbs.querySelectorAll<HTMLButtonElement>('button')).forEach((btn, i) => {
+        const isCurrent = i === activeIndex;
+        btn.setAttribute('aria-selected', String(isCurrent));
+        btn.classList.toggle('border-accent', isCurrent);
+        btn.classList.toggle('opacity-100', isCurrent);
+        btn.classList.toggle('border-border/60', !isCurrent);
+        btn.classList.toggle('opacity-65', !isCurrent);
       });
-    }
-
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => selectStep(btn));
-    });
-  });
-
-  // ── 2. Native <dialog> Lightbox ────────────────────────────────
-  const dialog = document.querySelector<HTMLDialogElement>('#personal-lightbox');
-  const lbImg = document.querySelector<HTMLImageElement>('#lightbox-img');
-  const lbCaption = document.querySelector<HTMLElement>('#lightbox-caption');
-  const lbCounter = document.querySelector<HTMLElement>('#lightbox-counter');
-  const lbPrev = document.querySelector<HTMLButtonElement>('#lightbox-prev');
-  const lbNext = document.querySelector<HTMLButtonElement>('#lightbox-next');
-
-  let activeIndex = 0;
-
-  function renderLightbox(index: number) {
-    if (!photos.length) return;
-    activeIndex = (index + photos.length) % photos.length;
-    const item = photos[activeIndex];
-    if (lbImg) {
-      lbImg.src = item.src;
-      lbImg.alt = item.alt;
-    }
-    if (lbCaption) {
-      lbCaption.dataset.i18n = item.captionKey;
-      lbCaption.textContent = translate(item.captionKey, item.caption);
-    }
-    if (lbCounter) {
-      lbCounter.textContent = `${activeIndex + 1} / ${photos.length}`;
     }
   }
 
-  document.querySelectorAll<HTMLElement>('[data-lightbox-open]').forEach((trigger) => {
-    trigger.addEventListener('click', () => {
-      const idx = Number(trigger.dataset.lightboxOpen ?? '0');
-      renderLightbox(Number.isNaN(idx) ? 0 : idx);
-      dialog?.showModal();
+  function openAlbum(albumId: string) {
+    const album = albumMap[albumId];
+    if (!album || !dialog) return;
+    activeAlbum = album;
+
+    if (gTitle) {
+      gTitle.dataset.i18n = album.titleKey;
+      gTitle.textContent = t(album.titleKey, album.title);
+    }
+
+    if (gThumbs) {
+      gThumbs.innerHTML = '';
+      album.photos.forEach((photo, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('role', 'tab');
+        btn.className =
+          'shrink-0 overflow-hidden rounded-[6px] border border-border/60 bg-crust text-left opacity-65 transition-all hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 w-24 sm:w-28';
+
+        const img = document.createElement('img');
+        img.src = photo.src;
+        img.alt = '';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.className = 'aspect-[16/10] w-full object-cover';
+
+        const label = document.createElement('span');
+        label.className = 'block truncate bg-mantle px-1.5 py-0.5 font-mono text-[10px] text-subtext';
+        label.dataset.i18n = photo.labelKey;
+        label.textContent = t(photo.labelKey, photo.label);
+
+        btn.append(img, label);
+        btn.addEventListener('click', () => renderFrame(idx));
+        gThumbs.appendChild(btn);
+      });
+    }
+
+    renderFrame(album.defaultIndex);
+    dialog.showModal();
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-open-album]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.openAlbum;
+      if (id) openAlbum(id);
     });
   });
 
-  lbPrev?.addEventListener('click', () => renderLightbox(activeIndex - 1));
-  lbNext?.addEventListener('click', () => renderLightbox(activeIndex + 1));
+  gPrev?.addEventListener('click', () => renderFrame(activeIndex - 1));
+  gNext?.addEventListener('click', () => renderFrame(activeIndex + 1));
 
   dialog?.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft') {
       e.preventDefault();
-      renderLightbox(activeIndex - 1);
+      renderFrame(activeIndex - 1);
     } else if (e.key === 'ArrowRight') {
       e.preventDefault();
-      renderLightbox(activeIndex + 1);
+      renderFrame(activeIndex + 1);
     }
   });
 

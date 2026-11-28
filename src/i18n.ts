@@ -92,17 +92,18 @@ export const translations: Record<string, Record<Language, string>> = {
   'personal.eyebrow': { en: 'about me', it: 'chi sono' },
   'personal.title': { en: 'Outside the coursework', it: 'Fuori dai corsi' },
   'personal.intro.p1': {
-    en: 'Between my MSc in Trento and home in Bassano del Grappa, I like building things I can actually put on a desk, from hand-wiring a split keyboard with no PCB to piecing together a quiet home server to run models locally.',
-    it: 'Tra la magistrale a Trento e casa a Bassano del Grappa mi piace costruire cose concrete da tenere sulla scrivania: dal cablare a mano una tastiera ergonomica senza PCB all’assemblare un home server silenzioso per far girare modelli in locale.',
+    en: 'Between my MSc in Trento and home in Bassano del Grappa, I like building things I can actually put on a desk, from hand-wiring a split keyboard with no PCB to putting together a home server for local models and experiments.',
+    it: 'Tra la magistrale a Trento e casa a Bassano del Grappa mi piace costruire cose concrete da tenere sulla scrivania: dal cablare a mano una tastiera ergonomica senza PCB al mettere insieme un home server per modelli locali e sperimentazione.',
   },
   'personal.intro.p2': {
-    en: "When I step away from code, I go running to clear my head and spend time outdoors, whether that's trails around Trentino or coastal walks when I travel.",
-    it: 'Quando stacco dal codice vado a correre per schiarirmi le idee e stare all’aperto, dai percorsi in Trentino alle camminate lungo la costa quando viaggio.',
+    en: 'Away from the screen, I go running to clear my head and spend time outdoors, whether that is trails around Trentino or coastal walks when I travel.',
+    it: 'Quando stacco dallo schermo vado a correre per schiarirmi le idee e stare all’aperto, dai percorsi in Trentino alle camminate lungo la costa quando viaggio.',
   },
   'personal.meta.basedLabel': { en: 'Based in', it: 'Dove vivo' },
   'personal.meta.offlineLabel': { en: 'Away from keyboard', it: 'Fuori dallo schermo' },
-  'personal.meta.offlineValue': { en: 'Running · Travel · Hardware', it: 'Corsa · Viaggi · Hardware' },
-  'personal.zoom': { en: 'Zoom', it: 'Ingrandisci' },
+  'personal.meta.offlineValue': { en: 'Running · Outdoors · Hardware', it: 'Corsa · Natura · Hardware' },
+  'personal.album.me': { en: 'A few photos', it: 'Qualche foto' },
+  'personal.me.openBtn': { en: 'View a few photos (4)', it: 'Guarda qualche foto (4)' },
   'personal.me.coast.label': { en: 'Coastal walk', it: 'Sulla costa' },
   'personal.me.coast.caption': {
     en: 'Golden hour walk along the volcanic coast.',
@@ -113,18 +114,19 @@ export const translations: Record<string, Record<Language, string>> = {
     en: 'Sunset light over the coast.',
     it: 'Luce del tramonto lungo la costa.',
   },
-  'personal.me.thesis.label': { en: 'BSc thesis · UniTN', it: 'Tesi triennale · UniTN' },
+  'personal.me.thesis.label': { en: 'BSc thesis', it: 'Tesi triennale' },
   'personal.me.thesis.caption': {
     en: 'Defending my BSc thesis on Kindle (now incin) at the University of Trento.',
     it: 'Discussione della tesi triennale su Kindle (ora incin) all’Università di Trento.',
   },
-  'personal.me.grad.label': { en: 'Graduation · Trento', it: 'Laurea · Trento' },
+  'personal.me.grad.label': { en: 'Graduation', it: 'Laurea' },
   'personal.me.grad.caption': {
     en: 'BSc Computer Science graduation day in Trento.',
     it: 'Giorno della laurea triennale in Informatica a Trento.',
   },
   'personal.dactyl.kicker': { en: 'side project · hardware', it: 'progetto personale · hardware' },
   'personal.dactyl.title': { en: 'Hand-wired Dactyl Manuform', it: 'Dactyl Manuform cablata a mano' },
+  'personal.dactyl.openBtn': { en: 'See build progression (5 photos)', it: 'Vedi le fasi di costruzione (5 foto)' },
   'personal.dactyl.p1': {
     en: 'I wanted a split ergonomic keyboard shaped for my hands instead of a flat slab, so I 3D-printed a Dactyl Manuform shell and built it from scratch without a PCB.',
     it: 'Volevo una tastiera ergonomica split modellata sulle mie mani invece di una lastra piatta, così ho stampato in 3D la scocca di una Dactyl Manuform e l’ho costruita da zero senza PCB.',
@@ -138,8 +140,8 @@ export const translations: Record<string, Record<Language, string>> = {
     it: 'Nessun PCB · matrice a diodi cablata a mano con rame',
   },
   'personal.dactyl.spec2': {
-    en: '3D-printed shell, brass inserts & laser-cut metal baseplates',
-    it: 'Scocca stampata 3D, inserti in ottone e basi in metallo su misura',
+    en: '3D-printed shell, brass inserts & metal baseplates',
+    it: 'Scocca stampata 3D, inserti in ottone e basi in metallo',
   },
   'personal.dactyl.spec3': {
     en: 'Dual split microcontrollers · custom QMK keymap',
@@ -165,20 +167,21 @@ export const translations: Record<string, Record<Language, string>> = {
     en: 'Inside the shell: no PCB, just copper-foil rows, individual diodes on every switch, and brass heat-set inserts.',
     it: 'Dentro la scocca: nessun PCB, solo file in nastro di rame, singoli diodi su ogni switch e inserti in ottone.',
   },
-  'personal.dactyl.s5.label': { en: '05 · Daily driver', it: '05 · Finita' },
+  'personal.dactyl.s5.label': { en: '05 · Finished', it: '05 · Finita' },
   'personal.dactyl.s5.caption': {
     en: 'Finished split board packed into a padded travel case so I can carry it between home and university.',
     it: 'Tastiera completata nella sua custodia imbottita, pronta da portare tra casa e università.',
   },
   'personal.server.kicker': { en: 'side project · home server', it: 'progetto personale · home server' },
-  'personal.server.title': { en: 'A home AI server, built in iterations', it: 'Un home server AI, cresciuto per iterazioni' },
+  'personal.server.title': { en: 'Home AI server', it: 'Home server AI' },
+  'personal.server.openBtn': { en: 'See build iterations (3 photos)', it: 'Vedi le iterazioni hardware (3 foto)' },
   'personal.server.p1': {
-    en: 'What started as wanting to run open-weight LLMs locally turned into a fun hardware rabbit hole: first fitting a passively cooled datacenter Tesla V100 (with a 3D-printed blower adapter) into a regular ATX case, then prototyping on a gutted open frame.',
-    it: 'Quello che era partito dalla voglia di far girare LLM open-weight in locale è diventato un progetto hardware vero e proprio: prima adattando una Tesla V100 passiva da datacenter (con convogliatore stampato in 3D) in un normale case ATX, poi prototipando su un telaio aperto.',
+    en: 'Started out of curiosity to see how open-weight models actually work under the hood and connect them to my home dashboard and MCP tools. It evolved into running local coding agents and testing older datacenter GPUs like a passively cooled Tesla V100 to compare their hardware quirks and serving tricks against consumer cards.',
+    it: 'Nato dalla curiosità di capire come funzionano davvero i modelli open-weight e collegarli alla dashboard di casa e a strumenti MCP. Nel tempo si è evoluto per far girare agenti di coding in locale e sperimentare con vecchie GPU da datacenter come una Tesla V100 passiva, confrontandone particolarità hardware e ottimizzazioni rispetto alle schede consumer.',
   },
   'personal.server.p2': {
-    en: 'It grew into an ASUS Z10PA-U8 Xeon build with dual RTX 3060s inside a be quiet! Silent Base 802, running local LLM inference, self-hosted services, and remote dev sandboxes. Next up is migrating the internals to a Supermicro X11SPi-TF inside the same Silent Base 802.',
-    it: 'Si è poi evoluto in una build Xeon ASUS Z10PA-U8 con doppia RTX 3060 dentro un be quiet! Silent Base 802, per inferenza LLM locale, servizi self-hosted e sandbox di sviluppo remote. Il prossimo passo è passare a una Supermicro X11SPi-TF sempre dentro lo stesso Silent Base 802.',
+    en: 'Having local compute also lets me work on private project datasets that cannot be put online or sent to third-party agents that collect telemetry or refuse tasks. It currently runs on an ASUS Z10PA-U8 with dual RTX 3060s in a be quiet! Silent Base 802, with a move to a Supermicro X11SPi-TF up next in the same case.',
+    it: 'Avere potenza di calcolo locale mi permette anche di lavorare su dataset privati che non possono essere caricati online o affidati ad agenti esterni con telemetria e restrizioni. Oggi gira su una ASUS Z10PA-U8 con doppia RTX 3060 in un be quiet! Silent Base 802, con il passaggio a una Supermicro X11SPi-TF come prossimo upgrade nello stesso case.',
   },
   'personal.server.spec1': {
     en: 'ASUS Z10PA-U8 → next: Supermicro X11SPi-TF',
@@ -189,8 +192,8 @@ export const translations: Record<string, Record<Language, string>> = {
     it: 'be quiet! Silent Base 802 · Doppia RTX 3060 (24 GB VRAM)',
   },
   'personal.server.spec3': {
-    en: 'Local LLMs, WireGuard & remote dev sandboxes',
-    it: 'LLM locali, WireGuard e sandbox di sviluppo remote',
+    en: 'Local coding agents, MCP tools & private datasets',
+    it: 'Agenti di coding locali, strumenti MCP e dataset privati',
   },
   'personal.server.s1.label': { en: 'v1 · Tesla V100', it: 'v1 · Tesla V100' },
   'personal.server.s1.caption': {
