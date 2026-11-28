@@ -33,22 +33,22 @@ const albums: Record<Album['id'], Album> = {
         src: '/images/personal/me-coast.webp',
         width: 728,
         height: 1050,
-        label: 'Coastal walk',
+        label: '01',
         labelKey: 'personal.me.coast.label',
-        caption: 'Stepping away from the screen for a long walk along the coast at the end of the day.',
-        captionKey: 'personal.me.coast.caption',
-        alt: 'Filippo standing along a coastal walkway at sunset',
+        caption: '',
+        captionKey: '',
+        alt: 'Filippo outdoors by the coast',
       },
       {
         id: 'sunset',
         src: '/images/personal/me-sunset.webp',
         width: 640,
         height: 640,
-        label: 'Evening overlook',
+        label: '02',
         labelKey: 'personal.me.sunset.label',
-        caption: 'Taking a breather after walking up to a quiet overlook before sunset.',
-        captionKey: 'personal.me.sunset.caption',
-        alt: 'Sunset over coastal cliffs and hillside town by the sea',
+        caption: '',
+        captionKey: '',
+        alt: 'Filippo watching a sunset over coastal cliffs',
       },
       {
         id: 'thesis',
@@ -57,7 +57,7 @@ const albums: Record<Album['id'], Album> = {
         height: 1200,
         label: 'BSc thesis',
         labelKey: 'personal.me.thesis.label',
-        caption: 'Defending my BSc thesis at UniTN, where I presented Kindle (now incin), my Rust ML library for catching tensor shape bugs at compile time.',
+        caption: 'BSc thesis defense · University of Trento (Nov 2025)',
         captionKey: 'personal.me.thesis.caption',
         alt: 'Filippo presenting his Computer Science thesis at the University of Trento',
       },
@@ -68,7 +68,7 @@ const albums: Record<Album['id'], Album> = {
         height: 1200,
         label: 'Graduation',
         labelKey: 'personal.me.grad.label',
-        caption: 'Right after wrapping up my BSc in Computer Science in Trento, before jumping straight into the AI Systems MSc.',
+        caption: 'BSc Computer Science graduation · Trento (Nov 2025)',
         captionKey: 'personal.me.grad.caption',
         alt: 'Filippo smiling with laurel wreath and flowers on graduation day at the University of Trento',
       },
@@ -377,10 +377,10 @@ const albums: Record<Album['id'], Album> = {
 
       <!-- Caption + step thumbnails -->
       <div class="border-t border-border/60 bg-mantle px-md py-sm">
-        <p id="gallery-caption" class="text-label text-subtext"></p>
+        <p id="gallery-caption" class="mb-sm text-label text-subtext"></p>
         <div
           id="gallery-thumbs"
-          class="mt-sm flex gap-xs overflow-x-auto pb-0.5"
+          class="flex gap-xs overflow-x-auto pb-0.5"
           role="tablist"
           aria-label="Album photos"
         ></div>
@@ -477,8 +477,16 @@ const albums: Record<Album['id'], Album> = {
       gImg.setAttribute('height', String(item.height));
     }
     if (gCaption) {
-      gCaption.dataset.i18n = item.captionKey;
-      gCaption.textContent = t(item.captionKey, item.caption);
+      const text = item.captionKey ? t(item.captionKey, item.caption) : item.caption;
+      if (text) {
+        gCaption.dataset.i18n = item.captionKey;
+        gCaption.textContent = text;
+        gCaption.classList.remove('hidden');
+      } else {
+        delete gCaption.dataset.i18n;
+        gCaption.textContent = '';
+        gCaption.classList.add('hidden');
+      }
     }
     if (gCounter) {
       gCounter.textContent = `${activeIndex + 1} / ${total}`;
