@@ -92,12 +92,12 @@ export const translations: Record<string, Record<Language, string>> = {
   'personal.eyebrow': { en: 'about me', it: 'chi sono' },
   'personal.title': { en: 'Outside the coursework', it: 'Fuori dai corsi' },
   'personal.intro.p1': {
-    en: 'Between my MSc in Trento and home in Bassano del Grappa, I like building things I can actually put on a desk—from hand-wiring a split keyboard with no PCB to piecing together a quiet home server to run models locally.',
+    en: 'Between my MSc in Trento and home in Bassano del Grappa, I like building things I can actually put on a desk, from hand-wiring a split keyboard with no PCB to piecing together a quiet home server to run models locally.',
     it: 'Tra la magistrale a Trento e casa a Bassano del Grappa mi piace costruire cose concrete da tenere sulla scrivania: dal cablare a mano una tastiera ergonomica senza PCB all’assemblare un home server silenzioso per far girare modelli in locale.',
   },
   'personal.intro.p2': {
-    en: "When I step away from code, I go running to clear my head and explore new places—whether that's trails around the mountains in Trentino or coastal walks whenever I get the chance to travel.",
-    it: 'Quando stacco dal codice vado a correre per schiarirmi le idee ed esplorare posti nuovi—dai percorsi tra le montagne del Trentino alle camminate lungo la costa appena posso viaggiare.',
+    en: "When I step away from code, I go running to clear my head and spend time outdoors, whether that's trails around Trentino or coastal walks when I travel.",
+    it: 'Quando stacco dal codice vado a correre per schiarirmi le idee e stare all’aperto, dai percorsi in Trentino alle camminate lungo la costa quando viaggio.',
   },
   'personal.meta.basedLabel': { en: 'Based in', it: 'Dove vivo' },
   'personal.meta.offlineLabel': { en: 'Away from keyboard', it: 'Fuori dallo schermo' },
@@ -108,10 +108,10 @@ export const translations: Record<string, Record<Language, string>> = {
     en: 'Golden hour walk along the volcanic coast.',
     it: 'Passeggiata al tramonto lungo la costa vulcanica.',
   },
-  'personal.me.sunset.label': { en: 'Los Gigantes, Tenerife', it: 'Los Gigantes, Tenerife' },
+  'personal.me.sunset.label': { en: 'Evening cliffs', it: 'Sera sulla costa' },
   'personal.me.sunset.caption': {
-    en: 'Sunset over the cliffs of Los Gigantes, Tenerife.',
-    it: 'Tramonto sulle scogliere di Los Gigantes, Tenerife.',
+    en: 'Sunset light over the coast.',
+    it: 'Luce del tramonto lungo la costa.',
   },
   'personal.me.thesis.label': { en: 'BSc thesis · UniTN', it: 'Tesi triennale · UniTN' },
   'personal.me.thesis.caption': {
@@ -130,8 +130,8 @@ export const translations: Record<string, Record<Language, string>> = {
     it: 'Volevo una tastiera ergonomica split modellata sulle mie mani invece di una lastra piatta, così ho stampato in 3D la scocca di una Dactyl Manuform e l’ho costruita da zero senza PCB.',
   },
   'personal.dactyl.p2': {
-    en: 'Every switch and diode is hand-wired into a matrix with copper-foil rows, finished with heat-set brass inserts, custom-cut metal bottom plates for weight, and dual microcontrollers running a custom layout—compact enough to zip into a travel case.',
-    it: 'Ogni switch e diodo è cablato a mano in una matrice con file in nastro di rame, rifinita con inserti filettati in ottone, basi in metallo tagliate su misura per dare peso e due microcontrollori con layout custom—abbastanza compatta da entrare in una custodia da viaggio.',
+    en: 'Every switch and diode is hand-wired into a matrix with copper-foil rows, finished with heat-set brass inserts, custom-cut metal bottom plates for weight, and dual microcontrollers running a custom layout. It folds neatly into a small travel case.',
+    it: 'Ogni switch e diodo è cablato a mano in una matrice con file in nastro di rame, rifinita con inserti filettati in ottone, basi in metallo tagliate su misura per dare peso e due microcontrollori con layout custom. Si ripone comodamente in una piccola custodia da viaggio.',
   },
   'personal.dactyl.spec1': {
     en: 'No PCB · hand-wired copper-foil diode matrix',
@@ -162,8 +162,8 @@ export const translations: Record<string, Record<Language, string>> = {
   },
   'personal.dactyl.s4.label': { en: '04 · Hand-wired', it: '04 · Cablaggio' },
   'personal.dactyl.s4.caption': {
-    en: 'Inside the shell: no PCB—copper-foil rows, individual diodes on every switch, and brass heat-set inserts.',
-    it: 'Dentro la scocca: nessun PCB—file in nastro di rame, singoli diodi su ogni switch e inserti in ottone.',
+    en: 'Inside the shell: no PCB, just copper-foil rows, individual diodes on every switch, and brass heat-set inserts.',
+    it: 'Dentro la scocca: nessun PCB, solo file in nastro di rame, singoli diodi su ogni switch e inserti in ottone.',
   },
   'personal.dactyl.s5.label': { en: '05 · Daily driver', it: '05 · Finita' },
   'personal.dactyl.s5.caption': {
@@ -173,24 +173,24 @@ export const translations: Record<string, Record<Language, string>> = {
   'personal.server.kicker': { en: 'side project · home server', it: 'progetto personale · home server' },
   'personal.server.title': { en: 'A home AI server, built in iterations', it: 'Un home server AI, cresciuto per iterazioni' },
   'personal.server.p1': {
-    en: 'What started as wanting to run open-weight LLMs locally turned into a fun hardware rabbit hole—first squeezing a passively cooled datacenter Tesla V100 (with a 3D-printed blower adapter) into a regular ATX case, then prototyping on a gutted open frame.',
+    en: 'What started as wanting to run open-weight LLMs locally turned into a fun hardware rabbit hole: first fitting a passively cooled datacenter Tesla V100 (with a 3D-printed blower adapter) into a regular ATX case, then prototyping on a gutted open frame.',
     it: 'Quello che era partito dalla voglia di far girare LLM open-weight in locale è diventato un progetto hardware vero e proprio: prima adattando una Tesla V100 passiva da datacenter (con convogliatore stampato in 3D) in un normale case ATX, poi prototipando su un telaio aperto.',
   },
   'personal.server.p2': {
-    en: 'Today it runs on an ASUS Z10PA-U8 Xeon server board with dual RTX 3060s inside a quiet tower—powering local LLM inference, self-hosted services behind WireGuard & Cloudflare Tunnel, and isolated dev sandboxes.',
-    it: 'Oggi gira su scheda server Xeon ASUS Z10PA-U8 con doppia RTX 3060 in un case silenzioso: gestisce inferenza LLM locale, servizi self-hosted dietro WireGuard e Cloudflare Tunnel e sandbox isolate per lo sviluppo.',
+    en: 'It grew into an ASUS Z10PA-U8 Xeon build with dual RTX 3060s inside a be quiet! Silent Base 802, running local LLM inference, self-hosted services, and remote dev sandboxes. Next up is migrating the internals to a Supermicro X11SPi-TF inside the same Silent Base 802.',
+    it: 'Si è poi evoluto in una build Xeon ASUS Z10PA-U8 con doppia RTX 3060 dentro un be quiet! Silent Base 802, per inferenza LLM locale, servizi self-hosted e sandbox di sviluppo remote. Il prossimo passo è passare a una Supermicro X11SPi-TF sempre dentro lo stesso Silent Base 802.',
   },
   'personal.server.spec1': {
-    en: 'ASUS Z10PA-U8 Xeon platform · ECC memory',
-    it: 'Piattaforma Xeon ASUS Z10PA-U8 · memoria ECC',
+    en: 'ASUS Z10PA-U8 → next: Supermicro X11SPi-TF',
+    it: 'ASUS Z10PA-U8 → prossimo step: Supermicro X11SPi-TF',
   },
   'personal.server.spec2': {
-    en: 'Dual RTX 3060 (24 GB VRAM) · local LLM serving',
-    it: 'Doppia RTX 3060 (24 GB VRAM) · inferenza LLM locale',
+    en: 'be quiet! Silent Base 802 · Dual RTX 3060 (24 GB VRAM)',
+    it: 'be quiet! Silent Base 802 · Doppia RTX 3060 (24 GB VRAM)',
   },
   'personal.server.spec3': {
-    en: 'Self-hosted apps, WireGuard & remote dev sandboxes',
-    it: 'Servizi self-hosted, WireGuard e sandbox di sviluppo remote',
+    en: 'Local LLMs, WireGuard & remote dev sandboxes',
+    it: 'LLM locali, WireGuard e sandbox di sviluppo remote',
   },
   'personal.server.s1.label': { en: 'v1 · Tesla V100', it: 'v1 · Tesla V100' },
   'personal.server.s1.caption': {
@@ -202,10 +202,10 @@ export const translations: Record<string, Record<Language, string>> = {
     en: 'Moved to a Xeon server motherboard inside a stripped open frame while dialing in power and thermals.',
     it: 'Passaggio a una scheda madre server Xeon in un telaio aperto per mettere a punto alimentazione e temperature.',
   },
-  'personal.server.s3.label': { en: 'v3 · Dual RTX', it: 'v3 · Doppia RTX' },
+  'personal.server.s3.label': { en: 'v3 · Base 802', it: 'v3 · Base 802' },
   'personal.server.s3.caption': {
-    en: 'Final setup in a quiet be quiet! chassis: ASUS Z10PA-U8 server board, dual RTX 3060s, and clean airflow.',
-    it: 'Configurazione finale in un case be quiet!: scheda server ASUS Z10PA-U8, doppia RTX 3060 e flussi d’aria puliti.',
+    en: 'Current setup in a be quiet! Silent Base 802: ASUS Z10PA-U8 server board, dual RTX 3060s, and clean airflow (ready for the upcoming X11SPi-TF swap).',
+    it: 'Configurazione attuale nel be quiet! Silent Base 802: scheda server ASUS Z10PA-U8, doppia RTX 3060 e flussi d’aria puliti (pronto per il passaggio alla X11SPi-TF).',
   },
   'contact.eyebrow': { en: 'contact', it: 'contatti' },
   'contact.title': { en: "Let's build something.", it: 'Costruiamo qualcosa insieme.' },

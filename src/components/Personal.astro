@@ -34,11 +34,11 @@ const momentPhotos: PhotoItem[] = [
     src: '/images/personal/me-sunset.webp',
     width: 640,
     height: 640,
-    label: 'Los Gigantes, Tenerife',
+    label: 'Evening cliffs',
     labelKey: 'personal.me.sunset.label',
-    caption: 'Sunset over the cliffs of Los Gigantes, Tenerife.',
+    caption: 'Sunset light over the coast.',
     captionKey: 'personal.me.sunset.caption',
-    alt: 'Sunset over ocean cliffs and white hillside town in Tenerife',
+    alt: 'Sunset over coastal cliffs and hillside town by the sea',
     aspectClass: 'aspect-[4/3]',
     posClass: 'object-center',
   },
@@ -111,7 +111,7 @@ const dactylSteps: PhotoItem[] = [
     height: 1201,
     label: '04 · Hand-wired',
     labelKey: 'personal.dactyl.s4.label',
-    caption: 'Inside the shell: no PCB—copper-foil rows, individual diodes on every switch, and brass heat-set inserts.',
+    caption: 'Inside the shell: no PCB, just copper-foil rows, individual diodes on every switch, and brass heat-set inserts.',
     captionKey: 'personal.dactyl.s4.caption',
     alt: 'Inside view of hand-wired Dactyl Manuform showing copper foil tape rows, diodes, wires, and brass inserts',
   },
@@ -132,8 +132,8 @@ const serverSteps: PhotoItem[] = [
   {
     id: 'server-01',
     src: '/images/personal/server-01-v100.webp',
-    width: 1600,
-    height: 1201,
+    width: 1294,
+    height: 1400,
     label: 'v1 · Tesla V100',
     labelKey: 'personal.server.s1.label',
     caption: 'First attempt: fitting a passively cooled datacenter NVIDIA Tesla V100 with a 3D-printed blower shroud into an ATX case.',
@@ -143,8 +143,8 @@ const serverSteps: PhotoItem[] = [
   {
     id: 'server-02',
     src: '/images/personal/server-02-openframe.webp',
-    width: 1051,
-    height: 1400,
+    width: 1400,
+    height: 1360,
     label: 'v2 · Open frame',
     labelKey: 'personal.server.s2.label',
     caption: 'Moved to a Xeon server motherboard inside a stripped open frame while dialing in power and thermals.',
@@ -156,11 +156,11 @@ const serverSteps: PhotoItem[] = [
     src: '/images/personal/server-03-dual-rtx.webp',
     width: 1600,
     height: 1201,
-    label: 'v3 · Dual RTX',
+    label: 'v3 · Base 802',
     labelKey: 'personal.server.s3.label',
-    caption: 'Final setup in a quiet be quiet! chassis: ASUS Z10PA-U8 server board, dual RTX 3060s, and clean airflow.',
+    caption: 'Current setup in a be quiet! Silent Base 802: ASUS Z10PA-U8 server board, dual RTX 3060s, and clean airflow (ready for the upcoming X11SPi-TF swap).',
     captionKey: 'personal.server.s3.caption',
-    alt: 'Clean home server build inside a black be quiet! case with dual ZOTAC RTX 3060 GPUs and tower cooler',
+    alt: 'Clean home server build inside a black be quiet! Silent Base 802 case with dual ZOTAC RTX 3060 GPUs and tower cooler',
   },
 ];
 
@@ -181,10 +181,10 @@ const defaultServerIndex = 2; // Final dual-RTX build first, trace v1 -> v3 belo
 
         <div class="mt-lg space-y-md text-body leading-relaxed text-subtext">
           <p data-i18n="personal.intro.p1">
-            Between my MSc in Trento and home in Bassano del Grappa, I like building things I can actually put on a desk—from hand-wiring a split keyboard with no PCB to piecing together a quiet home server to run models locally.
+            Between my MSc in Trento and home in Bassano del Grappa, I like building things I can actually put on a desk, from hand-wiring a split keyboard with no PCB to piecing together a quiet home server to run models locally.
           </p>
           <p data-i18n="personal.intro.p2">
-            When I step away from code, I go running to clear my head and explore new places—whether that's trails around the mountains in Trentino or coastal walks whenever I get the chance to travel.
+            When I step away from code, I go running to clear my head and spend time outdoors, whether that's trails around Trentino or coastal walks when I travel.
           </p>
         </div>
 
@@ -291,7 +291,7 @@ const defaultServerIndex = 2; // Final dual-RTX build first, trace v1 -> v3 belo
               I wanted a split ergonomic keyboard shaped for my hands instead of a flat slab, so I 3D-printed a Dactyl Manuform shell and built it from scratch without a PCB.
             </p>
             <p data-i18n="personal.dactyl.p2">
-              Every switch and diode is hand-wired into a matrix with copper-foil rows, finished with heat-set brass inserts, custom-cut metal bottom plates for weight, and dual microcontrollers running a custom layout—compact enough to zip into a travel case.
+              Every switch and diode is hand-wired into a matrix with copper-foil rows, finished with heat-set brass inserts, custom-cut metal bottom plates for weight, and dual microcontrollers running a custom layout. It folds neatly into a small travel case.
             </p>
           </div>
 
@@ -492,25 +492,25 @@ const defaultServerIndex = 2; // Final dual-RTX build first, trace v1 -> v3 belo
           </h3>
           <div class="mt-md space-y-sm text-body leading-relaxed text-subtext">
             <p data-i18n="personal.server.p1">
-              What started as wanting to run open-weight LLMs locally turned into a fun hardware rabbit hole—first squeezing a passively cooled datacenter Tesla V100 (with a 3D-printed blower adapter) into a regular ATX case, then prototyping on a gutted open frame.
+              What started as wanting to run open-weight LLMs locally turned into a fun hardware rabbit hole: first fitting a passively cooled datacenter Tesla V100 (with a 3D-printed blower adapter) into a regular ATX case, then prototyping on a gutted open frame.
             </p>
             <p data-i18n="personal.server.p2">
-              Today it runs on an ASUS Z10PA-U8 Xeon server board with dual RTX 3060s inside a quiet tower—powering local LLM inference, self-hosted services behind WireGuard &amp; Cloudflare Tunnel, and isolated dev sandboxes.
+              It grew into an ASUS Z10PA-U8 Xeon build with dual RTX 3060s inside a be quiet! Silent Base 802, running local LLM inference, self-hosted services, and remote dev sandboxes. Next up is migrating the internals to a Supermicro X11SPi-TF inside the same Silent Base 802.
             </p>
           </div>
 
           <ul class="mt-lg space-y-xs border-t border-border/50 pt-md font-mono text-xs text-subtext">
             <li class="flex items-center gap-sm">
               <span class="text-blue">→</span>
-              <span data-i18n="personal.server.spec1">ASUS Z10PA-U8 Xeon platform · ECC memory</span>
+              <span data-i18n="personal.server.spec1">ASUS Z10PA-U8 → next: Supermicro X11SPi-TF</span>
             </li>
             <li class="flex items-center gap-sm">
               <span class="text-blue">→</span>
-              <span data-i18n="personal.server.spec2">Dual RTX 3060 (24 GB VRAM) · local LLM serving</span>
+              <span data-i18n="personal.server.spec2">be quiet! Silent Base 802 · Dual RTX 3060 (24 GB VRAM)</span>
             </li>
             <li class="flex items-center gap-sm">
               <span class="text-blue">→</span>
-              <span data-i18n="personal.server.spec3">Self-hosted apps, WireGuard &amp; remote dev sandboxes</span>
+              <span data-i18n="personal.server.spec3">Local LLMs, WireGuard &amp; remote dev sandboxes</span>
             </li>
           </ul>
         </div>
