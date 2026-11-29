@@ -1,29 +1,804 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Hero from '../components/Hero.astro';
-import About from '../components/About.astro';
-import Projects from '../components/Projects.astro';
-import Skills from '../components/Skills.astro';
-import Languages from '../components/Languages.astro';
-import Experience from '../components/Experience.astro';
-import Personal from '../components/Personal.astro';
-import Contact from '../components/Contact.astro';
 ---
 
-<Layout
-  title="Filippo Lollato | AI Systems MSc Student"
-  description="Filippo Lollato, ML student at the University of Trento engineering AI systems and core infrastructure with precision and creativity."
-  titleKey="meta.title"
-  descriptionKey="meta.description"
->
-  <main>
-    <Hero />
-    <About />
-    <Projects />
-    <Skills />
-    <Languages />
-    <Experience />
-    <Personal />
-    <Contact />
-  </main>
+<Layout>
+<main id="main">
+      <!-- HERO -->
+      <section class="hero container" aria-labelledby="hero-heading">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span data-i18n="hero.status">AI Systems Master's Student · CS Graduate · Trento, Italy</span>
+            </p>
+
+            <h1 id="hero-heading" class="hero-title">Filippo Lollato</h1>
+
+            <p class="hero-lead" data-i18n-html="hero.lead">
+              Interested in <strong>production AI services</strong>, AI integration, and <strong>agent systems</strong>.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#work" class="btn btn-primary" data-i18n="hero.ctaWork">Selected work</a>
+
+              <div class="cv-anchor">
+                <button type="button" class="btn btn-secondary" popovertarget="cv-popover" id="cv-trigger">
+                  <span data-i18n="hero.ctaCv">Download CV</span>
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+                <ul id="cv-popover" popover class="cv-menu" aria-label="CV versions">
+                  <li>
+                    <a href="/lollato_filippo_eu_cv_en.pdf" target="_blank" download="Filippo_Lollato_CV_EU_EN.pdf" data-i18n="cv.euEn">European CV · English</a>
+                  </li>
+                  <li>
+                    <a href="/lollato_filippo_eu_cv_it.pdf" target="_blank" download="Filippo_Lollato_CV_EU_IT.pdf" data-i18n="cv.euIt">European CV · Italian</a>
+                  </li>
+                  <li>
+                    <a href="/lollato_filippo_it_cv_en.pdf" target="_blank" download="Filippo_Lollato_CV_IT_EN.pdf" data-i18n="cv.itEn">Italian CV · English</a>
+                  </li>
+                  <li>
+                    <a href="/lollato_filippo_it_cv_it.pdf" target="_blank" download="Filippo_Lollato_CV_IT_IT.pdf" data-i18n="cv.itIt">Italian CV · Italian</a>
+                  </li>
+                </ul>
+              </div>
+
+              <a href="https://github.com/xupremix" target="_blank" rel="noopener noreferrer" class="text-link">
+                GitHub ↗
+              </a>
+            </div>
+
+            <dl class="hero-facts">
+              <div>
+                <dt data-i18n="hero.fact1.label">Studying</dt>
+                <dd data-i18n="hero.fact1.value">MSc AI Systems · UniTN</dd>
+              </div>
+              <div>
+                <dt data-i18n="hero.fact2.label">Role</dt>
+                <dd data-i18n="hero.fact2.value">Teaching Assistant</dd>
+              </div>
+              <div>
+                <dt data-i18n="hero.fact3.label">Location</dt>
+                <dd>Trento, Italy</dd>
+              </div>
+            </dl>
+          </div>
+
+          <figure class="hero-portrait">
+            <button
+              type="button"
+              class="portrait-frame"
+              data-lightbox-group="me"
+              data-lightbox-index="0"
+              aria-label="View personal photos"
+            >
+              <img
+                src="/images/personal/me-coast.webp"
+                alt="Filippo Lollato"
+                width="728"
+                height="1050"
+                fetchpriority="high"
+              />
+            </button>
+          </figure>
+        </div>
+      </section>
+
+      <!-- SECTION 01: SELECTED WORK -->
+      <section id="work" class="section container">
+        <div class="section-head">
+          <div class="section-head-left">
+            <span class="section-num">01</span>
+            <h2 class="section-label" data-i18n="work.title">Selected Work</h2>
+          </div>
+          <p class="section-sub" data-i18n="work.note">
+            Systems programming, compile-time ML safety, and applied AI projects.
+          </p>
+        </div>
+
+        <!-- Featured Project: incin (Target-First API + real incin-lsp diagnostics) -->
+        <article class="featured-project reveal">
+          <div class="featured-head">
+            <div>
+              <div class="meta-line">
+                <span class="mono-tag">01</span>
+                <span class="mono-tag" data-i18n="project.role.solo">Solo Project</span>
+                <span class="mono-tag">BSc Thesis · crates.io</span>
+              </div>
+              <h3 class="project-title-lg">incin</h3>
+            </div>
+            <div class="featured-links">
+              <a href="https://xupremix.github.io/incin" target="_blank" rel="noopener noreferrer" class="text-link">
+                Book ↗
+              </a>
+              <a href="https://github.com/xupremix/incin" target="_blank" rel="noopener noreferrer" class="text-link">
+                github.com/xupremix/incin ↗
+              </a>
+            </div>
+          </div>
+
+          <p class="project-prose" data-i18n="project.incin.desc">
+            A Rust deep learning framework with compile-time verification of tensor shapes, dtypes, devices, and gradient state. Ships with cargo-incin and incin-lsp (a proxy in front of rust-analyzer) to rewrite typenum diagnostics and inlay hints into readable decimal shapes.
+          </p>
+
+          <div class="workbench" aria-label="incin target API and incin-lsp examples">
+            <div class="workbench-bar">
+              <div class="workbench-tabs" role="tablist" aria-label="incin examples">
+                <button type="button" role="tab" aria-selected="true" class="wb-tab" data-incin-tab="matmul">
+                  <span class="wb-idx">01</span>
+                  <span data-i18n="incin.tab1">MatMul mismatch</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="wb-tab" data-incin-tab="reshape">
+                  <span class="wb-idx">02</span>
+                  <span data-i18n="incin.tab2">Reshape mismatch</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="wb-tab" data-incin-tab="target">
+                  <span class="wb-idx">03</span>
+                  <span data-i18n="incin.tab3">CUDA &amp; dtype target</span>
+                </button>
+              </div>
+              <div class="wb-mode-toggle" role="group" aria-label="Diagnostic view mode">
+                <button type="button" class="wb-mode-btn" data-wb-mode="lsp" aria-pressed="true">incin-lsp</button>
+                <button type="button" class="wb-mode-btn" data-wb-mode="raw" aria-pressed="false">raw rustc</button>
+              </div>
+            </div>
+
+            <div class="workbench-panes">
+              <div class="wb-pane">
+                <div class="wb-pane-label">
+                  <span>src/main.rs</span>
+                  <span id="wb-code-note" class="wb-subtle">target-first API</span>
+                </div>
+                <pre class="wb-pre"><code id="wb-code"></code></pre>
+              </div>
+
+              <div class="wb-pane wb-pane-out">
+                <div class="wb-pane-label">
+                  <span id="wb-out-title">incin-lsp · E0277</span>
+                  <span id="wb-status" class="wb-badge is-err">diagnostic + fix</span>
+                </div>
+                <pre class="wb-pre wb-pre-out"><code id="wb-output"></code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="tech-row">
+            <span>Rust</span>
+            <span>Target-First API</span>
+            <span>Autograd</span>
+            <span>ONNX</span>
+            <span>CUDA / WGPU / CPU</span>
+            <span>incin-lsp</span>
+            <span>cargo-incin</span>
+          </div>
+        </article>
+
+        <!-- Project Ledger -->
+        <div class="project-ledger">
+          <!-- 02: ASA Autobots (REAL recording + REAL toolsRegistry.js tool calls) -->
+          <article class="ledger-item reveal">
+            <div class="ledger-top">
+              <span class="ledger-idx">02</span>
+              <div class="ledger-main">
+                <div class="ledger-header">
+                  <h3>ASA Autobots</h3>
+                  <span class="ledger-role" data-i18n="project.role.colead">Co-lead · Team of 2</span>
+                </div>
+                <p data-i18n="project.asa.desc">
+                  Cooperative two-agent Deliveroo system pairing a BDI Physical Executor (Agent 1) with an LLM Cognitive Coordinator (Agent 2, llama-3.3-70b) over P2P contracts, plus a STRIPS PDDL fallback (deliveroo-crates) for pushable crate clearance.
+                </p>
+                <div class="ledger-foot">
+                  <span class="impact-note" data-i18n="project.asa.impact">91.5% test coverage · BDI + LLM Coordinator + STRIPS PDDL</span>
+                  <span class="tech-inline">Node.js · PDDL · BDI · Llama 3.3 70B · P2P</span>
+                </div>
+              </div>
+              <div class="ledger-actions">
+                <button
+                  type="button"
+                  class="demo-toggle"
+                  data-demo-toggle="asa"
+                  aria-expanded="false"
+                  aria-controls="drawer-asa"
+                >
+                  <span data-i18n="demo.inspect">Inspect</span>
+                  <span class="demo-caret" aria-hidden="true">▾</span>
+                </button>
+                <a
+                  href="https://github.com/ale-bena/asa-autobots"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="ledger-link"
+                >
+                  GitHub ↗
+                </a>
+              </div>
+            </div>
+
+            <div id="drawer-asa" class="demo-drawer" hidden>
+              <div class="demo-bar">
+                <div class="demo-controls" role="tablist" aria-label="ASA Autobots tool call scenarios">
+                  <button type="button" role="tab" aria-selected="true" class="step-btn" data-asa-flow="relay">01 RELAY contract</button>
+                  <button type="button" role="tab" aria-selected="false" class="step-btn" data-asa-flow="reward">02 Reward-gated move</button>
+                  <button type="button" role="tab" aria-selected="false" class="step-btn" data-asa-flow="control">03 Hold / Resume + PDDL</button>
+                </div>
+                <span class="wb-meta">from src/llm/toolsRegistry.js</span>
+              </div>
+
+              <div class="demo-stack">
+                <div class="media-pane-wide">
+                  <div class="wb-pane-label">
+                    <span>output.mp4 · real cooperative run</span>
+                    <span class="wb-subtle">Agent 1 (BDI) + Agent 2 (LLM)</span>
+                  </div>
+                  <div class="video-wrap">
+                    <video
+                      id="asa-video"
+                      src="/media/asa-output.mp4"
+                      controls
+                      muted
+                      loop
+                      playsinline
+                      preload="none"
+                    ></video>
+                  </div>
+                </div>
+
+                <div class="trace-pane trace-pane-wide">
+                  <div class="wb-pane-label">
+                    <span id="asa-flow-title">Admin prompt → LLM tool calls</span>
+                    <span class="wb-badge is-ok">actual schema</span>
+                  </div>
+                  <div id="asa-flow-body" class="asa-flow-body"></div>
+                </div>
+              </div>
+              <p class="demo-footnote" data-i18n="asa.footnote">
+                Real recording (output.mp4) and verbatim tool call schemas from ale-bena/asa-autobots (src/llm/toolsRegistry.js &amp; system_prompt.js).
+              </p>
+            </div>
+          </article>
+
+          <!-- 03: MOT Benchmark (REAL MOT17/MOT20 footage + REAL TrackEval HOTA + REAL plots) -->
+          <article class="ledger-item reveal">
+            <div class="ledger-top">
+              <span class="ledger-idx">03</span>
+              <div class="ledger-main">
+                <div class="ledger-header">
+                  <h3>MOT Benchmark</h3>
+                  <span class="ledger-role" data-i18n="project.role.solo">Solo Project</span>
+                </div>
+                <p data-i18n="project.mot.desc">
+                  Empirical benchmark of Multi-Object Tracking algorithms across MOT15, MOT17, and MOT20: comparing greedy IoU, SORT, OC-SORT, ByteTrack, and time-aware SORT against MARLMOT (multi-agent PPO policy with DANN domain adaptation) on identical public detections.
+                </p>
+                <div class="ledger-foot">
+                  <span class="impact-note" data-i18n="project.mot.impact">Best HOTA on MOT15 (28.73) &amp; MOT20 (42.98 vs ByteTrack 10.79)</span>
+                  <span class="tech-inline">Python · PyTorch · TrackEval · PPO · DANN · PyQt6</span>
+                </div>
+              </div>
+              <div class="ledger-actions">
+                <button
+                  type="button"
+                  class="demo-toggle"
+                  data-demo-toggle="mot"
+                  aria-expanded="false"
+                  aria-controls="drawer-mot"
+                >
+                  <span data-i18n="demo.mot">Footage &amp; results</span>
+                  <span class="demo-caret" aria-hidden="true">▾</span>
+                </button>
+                <a
+                  href="https://github.com/xupremix/mot-benchmark"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="ledger-link"
+                >
+                  GitHub ↗
+                </a>
+              </div>
+            </div>
+
+            <div id="drawer-mot" class="demo-drawer" hidden>
+              <div class="demo-bar">
+                <div class="demo-controls" role="tablist" aria-label="MOT Benchmark artifacts">
+                  <button type="button" role="tab" aria-selected="true" class="step-btn" data-mot-tab="mot17">01 MOT17-09 (MARLMOT)</button>
+                  <button type="button" role="tab" aria-selected="false" class="step-btn" data-mot-tab="mot20">02 MOT20-01 Side-by-Side</button>
+                  <button type="button" role="tab" aria-selected="false" class="step-btn" data-mot-tab="plots">03 HOTA Table &amp; Plots</button>
+                </div>
+                <span class="wb-meta">from xupremix/mot-benchmark</span>
+              </div>
+
+              <!-- Tab 1: MOT17-09 real clip + HOTA highlight -->
+              <div class="mot-panel" data-mot-panel="mot17">
+                <div class="demo-split">
+                  <div class="media-pane">
+                    <div class="wb-pane-label">
+                      <span>media/demo_marlmot.mp4</span>
+                      <span class="wb-subtle">MOT17-09 · green = GT, color = tracker</span>
+                    </div>
+                    <div class="video-wrap">
+                      <video
+                        id="mot-video-17"
+                        src="/media/mot-marlmot.mp4"
+                        controls
+                        muted
+                        loop
+                        playsinline
+                        preload="none"
+                      ></video>
+                    </div>
+                  </div>
+                  <div class="mot-info-pane">
+                    <span class="mono-kicker">TrackEval HOTA · results/hota_summary.csv</span>
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>Tracker</th>
+                          <th>MOT15</th>
+                          <th>MOT17</th>
+                          <th>MOT20</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="is-hi">
+                          <td>marlmot</td>
+                          <td><strong>28.73</strong></td>
+                          <td>51.78</td>
+                          <td><strong>42.98</strong></td>
+                        </tr>
+                        <tr>
+                          <td>marlmot_dann</td>
+                          <td>26.24</td>
+                          <td>51.10</td>
+                          <td>41.60</td>
+                        </tr>
+                        <tr>
+                          <td>bytetrack</td>
+                          <td>26.34</td>
+                          <td><strong>53.32</strong></td>
+                          <td>10.79</td>
+                        </tr>
+                        <tr>
+                          <td>oc-sort</td>
+                          <td>26.16</td>
+                          <td>51.84</td>
+                          <td>10.34</td>
+                        </tr>
+                        <tr>
+                          <td>sort</td>
+                          <td>25.67</td>
+                          <td>49.38</td>
+                          <td>32.42</td>
+                        </tr>
+                        <tr>
+                          <td>greedy</td>
+                          <td>25.98</td>
+                          <td>46.70</td>
+                          <td>32.61</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <p class="metric-note">
+                      Same public detections, association-only comparison. On dense MOT20 crowds, threshold-based trackers collapse (DetA ~3.1 to 3.5), while MARLMOT holds 42.98 HOTA.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab 2: MOT20-01 real side-by-side clip -->
+              <div class="mot-panel" data-mot-panel="mot20" hidden>
+                <div class="media-pane-wide">
+                  <div class="wb-pane-label">
+                    <span>media/compare_marlmot_vs_time_aware_MOT20-01_sbs.mp4</span>
+                    <span class="wb-subtle">MARLMOT (42.98 HOTA) vs Time-Aware SORT (24.58 HOTA)</span>
+                  </div>
+                  <div class="video-wrap">
+                    <video
+                      id="mot-video-20"
+                      src="/media/mot-compare-sbs.mp4"
+                      controls
+                      muted
+                      loop
+                      playsinline
+                      preload="none"
+                    ></video>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab 3: Real repository figures -->
+              <div class="mot-panel" data-mot-panel="plots" hidden>
+                <div class="plots-grid">
+                  <figure class="plot-card">
+                    <button type="button" class="plot-btn" data-lightbox-group="motplots" data-lightbox-index="0">
+                      <img src="/media/mot-mota-comparison.png" alt="MOTA, MOTP and ID switches across trackers and MOT15/17/20" loading="lazy" />
+                    </button>
+                    <figcaption>plots/mota_comparison.png · MOTA, MOTP, and ID switches across MOT15, MOT17, and MOT20.</figcaption>
+                  </figure>
+                  <figure class="plot-card">
+                    <button type="button" class="plot-btn" data-lightbox-group="motplots" data-lightbox-index="1">
+                      <img src="/media/mot-first-vs-corrected.png" alt="MARLMOT MOTA before and after inference and PPO advantage fixes" loading="lazy" />
+                    </button>
+                    <figcaption>plots/first_run_vs_corrected.png · Isolating the phantom-track reporting bug (-619% MOTA) and PPO critic-baseline fix.</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04: evolcpp / incin-cpp -->
+          <article class="ledger-item reveal">
+            <div class="ledger-top">
+              <span class="ledger-idx">04</span>
+              <div class="ledger-main">
+                <div class="ledger-header">
+                  <h3>evolcpp / incin-cpp</h3>
+                  <span class="ledger-role" data-i18n="project.status.inProgress">In Progress</span>
+                </div>
+                <p data-i18n="project.evolcpp.desc">
+                  A C++20 port of incin implementing compile-time tensor shape and invariant checks via templates and CMake.
+                </p>
+                <div class="ledger-foot">
+                  <span class="impact-note" data-i18n="project.evolcpp.impact">Compile-time shape safety in C++20</span>
+                  <span class="tech-inline">C++20 · Templates · CMake · LibTorch</span>
+                </div>
+              </div>
+              <div class="ledger-actions">
+                <a href="https://github.com/xupremix/evolcpp" target="_blank" rel="noopener noreferrer" class="ledger-link">
+                  GitHub ↗
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 05: NLU (honestly marked WIP / On pause) -->
+          <article class="ledger-item reveal">
+            <div class="ledger-top">
+              <span class="ledger-idx">05</span>
+              <div class="ledger-main">
+                <div class="ledger-header">
+                  <h3 data-i18n="project.nlu.name">NLU: Intent &amp; Slot Filling</h3>
+                  <span class="ledger-role" data-i18n="project.status.paused">WIP · On pause</span>
+                </div>
+                <p data-i18n="project.nlu.desc">
+                  Work-in-progress Natural Language Understanding project on ATIS using joint BERT fine-tuning for intent classification and BIO slot filling. Currently paused.
+                </p>
+                <div class="ledger-foot">
+                  <span class="tech-inline">Python · PyTorch · BERT · Hugging Face · ATIS</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 02: FOCUS & TOOLKIT -->
+      <section id="focus" class="section container">
+        <div class="section-head">
+          <div class="section-head-left">
+            <span class="section-num">02</span>
+            <h2 class="section-label" data-i18n="focus.title">Focus &amp; Toolkit</h2>
+          </div>
+          <p class="section-sub" data-i18n="focus.note">
+            Areas I’m exploring alongside tools used across coursework and projects.
+          </p>
+        </div>
+
+        <div class="pillars reveal">
+          <div class="pillar">
+            <h3 data-i18n="focus.p1.title">AI in workflows</h3>
+            <p data-i18n="focus.p1.body">
+              Integrating models and tools into existing software workflows so they handle practical tasks reliably rather than living in isolated notebooks.
+            </p>
+          </div>
+          <div class="pillar">
+            <h3 data-i18n="focus.p2.title">Agent systems</h3>
+            <p data-i18n="focus.p2.body">
+              Exploring coordination, tool use, and symbolic planning by combining LLM reasoning with BDI execution and PDDL planners as in ASA Autobots.
+            </p>
+          </div>
+          <div class="pillar">
+            <h3 data-i18n="focus.p3.title">Formal reliability</h3>
+            <p data-i18n="focus.p3.body">
+              Catching structural bugs early through strong types, clean boundaries, and compiler diagnostics, which is the core idea behind incin.
+            </p>
+          </div>
+        </div>
+
+        <div class="skills-ledger reveal">
+          <div class="skill-row">
+            <span class="skill-cat" data-i18n="skills.cat2">Languages &amp; Systems</span>
+            <span class="skill-list">Python · Rust · C++20 · TypeScript · JavaScript · SQL · CUDA C/C++ · Linux · CMake · Cargo · Compile-Time Safety &amp; SIMD</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-cat" data-i18n="skills.cat0">ML Architectures</span>
+            <span class="skill-list">Attention Layers · Linear &amp; Sliding-Window Attention · Modern Transformers · Hugging Face · Reinforcement Learning (PPO)</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-cat" data-i18n="skills.cat1">AI Systems &amp; Integration</span>
+            <span class="skill-list">Multi-Agent Systems (BDI, PDDL) · Tool Use &amp; Function Calling · LLM Orchestration · Streaming APIs (SSE, WebSockets) · RAG</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-cat" data-i18n="skills.cat3">Deep Learning &amp; Perception</span>
+            <span class="skill-list">PyTorch · BERT · Multi-Object Tracking (MOT15/17/20, TrackEval) · Domain Adaptation (DANN) · Diffusion Models</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-cat" data-i18n="skills.cat4">Backend &amp; Serving</span>
+            <span class="skill-list">Docker · Debian/Linux · REST APIs · Axum · Node.js · Git &amp; CI/CD · vLLM, Ollama, ONNX · Quantization (GGUF, AWQ, FP8, NVFP4)</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-cat" data-i18n="skills.cat5">Languages</span>
+            <span class="skill-list">
+              <span data-i18n="lang.it">Italian (Native)</span> ·
+              <span data-i18n="lang.en">English C1 (Cambridge B2 First, Grade A · 182)</span>
+              <a
+                href="/documents/Cambridge_English_Statement_of_Results.pdf"
+                target="_blank"
+                download="Cambridge_English_Statement_of_Results.pdf"
+                class="inline-doc"
+              >
+                PDF ↗
+              </a>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 03: BACKGROUND -->
+      <section id="background" class="section container">
+        <div class="section-head">
+          <div class="section-head-left">
+            <span class="section-num">03</span>
+            <h2 class="section-label" data-i18n="bg.title">Background</h2>
+          </div>
+          <p class="section-sub" data-i18n="bg.note">Where I study, teach, and build.</p>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline-item reveal">
+            <span class="timeline-period" data-i18n="exp.msc.period">2025–26 → present</span>
+            <div class="timeline-content">
+              <h3 data-i18n="exp.msc.role">MSc in Artificial Intelligence Systems</h3>
+              <p class="timeline-org" data-i18n="exp.org.unitn">University of Trento</p>
+              <p class="timeline-desc" data-i18n="exp.msc.desc">
+                Focusing on AI systems, multi-agent coordination, and integrating AI models into software workflows. Co-led system architecture on the ASA Autobots capstone project.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal">
+            <span class="timeline-period" data-i18n="exp.tutor.period">2024–25 → present</span>
+            <div class="timeline-content">
+              <h3 data-i18n="exp.tutor.role">Teaching Assistant / Academic Tutor</h3>
+              <p class="timeline-org" data-i18n="exp.org.unitn">University of Trento · DISI</p>
+              <p class="timeline-desc" data-i18n="exp.tutor.desc">
+                Tutoring undergraduate students in Rust, Advanced Programming, and Compilers since the 2024/25 academic year, started during the third year of my BSc.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal">
+            <span class="timeline-period">2022–23 · 2024–25</span>
+            <div class="timeline-content">
+              <div class="timeline-title-row">
+                <h3 data-i18n="exp.bsc.role">BSc in Computer Science</h3>
+                <span class="doc-links">
+                  <a href="/documents/Laurea_EN.pdf" target="_blank" download="Laurea_EN.pdf" class="inline-doc">Degree [EN]</a>
+                  <a href="/documents/Laurea_IT.pdf" target="_blank" download="Laurea_IT.pdf" class="inline-doc">Laurea [IT]</a>
+                </span>
+              </div>
+              <p class="timeline-org" data-i18n="exp.org.unitn">University of Trento</p>
+              <p class="timeline-desc" data-i18n="exp.bsc.desc">
+                Thesis project: incin (formerly Kindle), a Rust machine-learning framework for compile-time tensor shape and invariant checking.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal">
+            <span class="timeline-period">2017–18 · 2021–22</span>
+            <div class="timeline-content">
+              <h3 data-i18n="exp.hs.role">Technical High School Diploma (IT)</h3>
+              <p class="timeline-org">ITIS Bassano del Grappa</p>
+              <p class="timeline-desc" data-i18n="exp.hs.desc">
+                Completed technical secondary education in computer science before moving to Trento for university.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- SECTION 04: OUTSIDE THE COURSEWORK -->
+      <section id="workshop" class="section container">
+        <div class="section-head">
+          <div class="section-head-left">
+            <span class="section-num">04</span>
+            <h2 class="section-label" data-i18n="workshop.title">Outside the coursework</h2>
+          </div>
+          <p class="section-sub" data-i18n="workshop.note">
+            Side projects, hardware, and time outdoors.
+          </p>
+        </div>
+
+        <p class="workshop-intro reveal" data-i18n="workshop.intro">
+          Between my MSc in Trento and home in Bassano del Grappa, I enjoy building things where you can see and test a real result, whether that’s software, a hand-wired split keyboard with no PCB, or a quiet home server for local models and experiments. Away from the screen, I run to clear my head and spend time outdoors.
+        </p>
+
+        <!-- Essay 1: Dactyl Manuform -->
+        <article class="essay reveal">
+          <div class="essay-text">
+            <p class="mono-kicker" data-i18n="dactyl.kicker">Hardware · Side project</p>
+            <h3 class="essay-title" data-i18n="dactyl.title">Hand-wired Dactyl Manuform</h3>
+            <p data-i18n="dactyl.p1">
+              I wanted a split ergonomic keyboard shaped for my hands instead of a flat slab, so I 3D-printed a Dactyl Manuform shell and built it from scratch without a PCB.
+            </p>
+            <p data-i18n="dactyl.p2">
+              Every switch and diode is hand-wired into a matrix with copper-foil rows, finished with heat-set brass inserts, custom-cut metal bottom plates for weight, and dual microcontrollers running a custom QMK layout.
+            </p>
+            <ul class="spec-list">
+              <li data-i18n="dactyl.spec1">No PCB · hand-wired copper-foil diode matrix</li>
+              <li data-i18n="dactyl.spec2">3D-printed shell, brass inserts &amp; metal baseplates</li>
+              <li data-i18n="dactyl.spec3">Dual split microcontrollers · custom QMK keymap</li>
+            </ul>
+          </div>
+
+          <div class="essay-gallery" data-gallery="dactyl">
+            <button
+              type="button"
+              class="stage-frame"
+              id="dactyl-stage-btn"
+              data-lightbox-group="dactyl"
+              data-lightbox-index="4"
+              aria-label="Open Dactyl Manuform photo in lightbox"
+            >
+              <img
+                id="dactyl-stage-img"
+                src="/images/personal/dactyl-05-finished.webp"
+                alt="Finished hand-wired Dactyl Manuform split keyboard"
+                loading="lazy"
+              />
+              <span class="zoom-hint" data-i18n="gallery.zoom">Expand</span>
+            </button>
+            <p class="stage-caption" id="dactyl-caption"></p>
+            <div class="step-strip" role="tablist" aria-label="Dactyl build progression">
+              <button type="button" role="tab" aria-selected="false" class="step-btn" data-step="0" data-i18n="dactyl.s1.label">01 Shell</button>
+              <button type="button" role="tab" aria-selected="false" class="step-btn" data-step="1" data-i18n="dactyl.s2.label">02 Split</button>
+              <button type="button" role="tab" aria-selected="false" class="step-btn" data-step="2" data-i18n="dactyl.s3.label">03 Plates</button>
+              <button type="button" role="tab" aria-selected="false" class="step-btn" data-step="3" data-i18n="dactyl.s4.label">04 Wiring</button>
+              <button type="button" role="tab" aria-selected="true" class="step-btn" data-step="4" data-i18n="dactyl.s5.label">05 Finished</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Essay 2: Home AI Server -->
+        <article class="essay essay-flip reveal">
+          <div class="essay-text">
+            <p class="mono-kicker" data-i18n="server.kicker">Infrastructure · Home server</p>
+            <h3 class="essay-title" data-i18n="server.title">Home AI server</h3>
+            <p data-i18n="server.p1">
+              Started out of curiosity to see how open-weight models behave under the hood and connect them to my home dashboard and MCP tools. It evolved into running local coding agents and testing older datacenter GPUs like a passively cooled Tesla V100 against consumer cards.
+            </p>
+            <p data-i18n="server.p2">
+              Local compute also lets me work on private datasets that cannot go online. It currently runs on an ASUS Z10PA-U8 with dual RTX 3060s in a be quiet! Silent Base 802 (supported by an Italian-engineered anti-sag wine cork wedged between the two GPUs so the top fans never chew into the lower PCB), with a Supermicro X11SPi-TF upgrade up next.
+            </p>
+            <ul class="spec-list">
+              <li data-i18n="server.spec1">ASUS Z10PA-U8 → next: Supermicro X11SPi-TF</li>
+              <li data-i18n="server.spec2">be quiet! Silent Base 802 · Dual RTX 3060 (24 GB VRAM)</li>
+              <li data-i18n="server.spec3">Local coding agents, MCP tools &amp; private datasets</li>
+            </ul>
+          </div>
+
+          <div class="essay-gallery" data-gallery="server">
+            <button
+              type="button"
+              class="stage-frame"
+              id="server-stage-btn"
+              data-lightbox-group="server"
+              data-lightbox-index="2"
+              aria-label="Open Home AI server photo in lightbox"
+            >
+              <img
+                id="server-stage-img"
+                src="/images/personal/server-03-dual-rtx.webp"
+                alt="Home AI server inside Silent Base 802 with dual RTX 3060 GPUs"
+                loading="lazy"
+              />
+              <span class="zoom-hint" data-i18n="gallery.zoom">Expand</span>
+            </button>
+            <p class="stage-caption" id="server-caption"></p>
+            <div class="step-strip" role="tablist" aria-label="Home server iterations">
+              <button type="button" role="tab" aria-selected="false" class="step-btn" data-step="0" data-i18n="server.s1.label">v1 · Tesla V100</button>
+              <button type="button" role="tab" aria-selected="false" class="step-btn" data-step="1" data-i18n="server.s2.label">v2 · Xeon testbed</button>
+              <button type="button" role="tab" aria-selected="true" class="step-btn" data-step="2" data-i18n="server.s3.label">v3 · Base 802</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Personal Contact Sheet -->
+        <div class="contact-sheet reveal">
+          <div class="sheet-head">
+            <span class="mono-kicker" data-i18n="sheet.kicker">Photos · 04</span>
+            <span class="sheet-sub" data-i18n="sheet.sub">Outdoors · BSc Graduation (Nov 2025)</span>
+          </div>
+          <div class="sheet-grid">
+            <button type="button" class="sheet-tile" data-lightbox-group="me" data-lightbox-index="0" aria-label="Photo 1">
+              <img src="/images/personal/me-coast.webp" alt="Filippo Lollato" loading="lazy" />
+            </button>
+            <button type="button" class="sheet-tile" data-lightbox-group="me" data-lightbox-index="1" aria-label="Photo 2">
+              <img src="/images/personal/me-sunset.webp" alt="Filippo Lollato outdoors" loading="lazy" />
+            </button>
+            <button type="button" class="sheet-tile" data-lightbox-group="me" data-lightbox-index="2" aria-label="BSc thesis defense">
+              <img src="/images/personal/me-thesis.webp" alt="BSc thesis defense at University of Trento" loading="lazy" />
+            </button>
+            <button type="button" class="sheet-tile" data-lightbox-group="me" data-lightbox-index="3" aria-label="BSc graduation">
+              <img src="/images/personal/me-graduation.webp" alt="BSc Computer Science graduation in Trento" loading="lazy" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 05: CONTACT -->
+      <section id="contact" class="section container">
+        <div class="section-head">
+          <div class="section-head-left">
+            <span class="section-num">05</span>
+            <h2 class="section-label" data-i18n="contact.label">Contact</h2>
+          </div>
+        </div>
+
+        <div class="contact-card reveal">
+          <div class="contact-body">
+            <h3 class="contact-title" data-i18n="contact.title">Let’s get in contact.</h3>
+            <p class="contact-lead" data-i18n="contact.lead">
+              I’m open to work contracts (including part-time), curricular or extracurricular internships, and Master’s thesis collaborations, preferably in the AI sector (production AI services, agent systems, and backend engineering).
+            </p>
+
+            <div class="contact-actions">
+              <a href="mailto:contact@lollato.dev" class="btn btn-primary">contact@lollato.dev</a>
+              <button type="button" class="btn btn-secondary" id="copy-email" data-email="contact@lollato.dev">
+                <span id="copy-email-text" data-i18n="contact.copy">Copy address</span>
+              </button>
+            </div>
+          </div>
+
+          <dl class="contact-ledger">
+            <div class="contact-row">
+              <dt>Email</dt>
+              <dd><a href="mailto:contact@lollato.dev">contact@lollato.dev</a></dd>
+            </div>
+            <div class="contact-row">
+              <dt>GitHub</dt>
+              <dd><a href="https://github.com/xupremix" target="_blank" rel="noopener noreferrer">github.com/xupremix ↗</a></dd>
+            </div>
+            <div class="contact-row">
+              <dt>LinkedIn</dt>
+              <dd><a href="https://www.linkedin.com/in/filippo-lollato-a36797227/" target="_blank" rel="noopener noreferrer">Filippo Lollato ↗</a></dd>
+            </div>
+            <div class="contact-row">
+              <dt data-i18n="contact.where">Based in</dt>
+              <dd>Trento · Bassano del Grappa</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+<dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
+      <div class="lightbox-shell">
+        <div class="lightbox-top">
+          <h1 id="lightbox-title" class="lightbox-title">Photo</h1>
+          <div class="lightbox-controls">
+            <span id="lightbox-counter" class="lightbox-counter">1 / 4</span>
+            <button type="button" class="lb-btn" id="lb-prev" aria-label="Previous photo">←</button>
+            <button type="button" class="lb-btn" id="lb-next" aria-label="Next photo">→</button>
+            <form method="dialog">
+              <button class="lb-btn lb-close" aria-label="Close lightbox" autofocus>×</button>
+            </form>
+          </div>
+        </div>
+        <div class="lightbox-media">
+          <img id="lightbox-img" src="" alt="" />
+        </div>
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+      </div>
+    </dialog>
 </Layout>

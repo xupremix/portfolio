@@ -1,54 +1,55 @@
 ---
-import '../styles/global.css';
 import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
 import '@fontsource/jetbrains-mono/400.css';
-import '@fontsource/jetbrains-mono/600.css';
-// Preload the two above-the-fold fonts (hashed URLs via Vite).
+import '@fontsource/jetbrains-mono/500.css';
+import '../styles/portfolio.css';
+
 import interRegularWoff2 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
 import interSemiboldWoff2 from '@fontsource/inter/files/inter-latin-600-normal.woff2?url';
-import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
-import NetworkBackground from '../components/NetworkBackground.astro';
 
 interface Props {
-  title: string;
+  title?: string;
   description?: string;
   ogImage?: string;
-  titleKey?: string;
-  descriptionKey?: string;
 }
 
 const {
-  title,
-  description = "Filippo Lollato, MSc student in Artificial Intelligence Systems at the University of Trento, engineering intelligent AI systems and production service integrations.",
-  ogImage = "/og.png",
-  titleKey,
-  descriptionKey,
+  title = 'Filippo Lollato · AI Systems & Software Engineering',
+  description = 'Filippo Lollato · MSc student in Artificial Intelligence Systems at the University of Trento. Compile-time checked ML systems, multi-agent coordination, and AI software.',
+  ogImage = '/og.png',
 } = Astro.props;
 
-const siteUrl = Astro.site ?? new URL("https://filippo.lollato.dev");
+const siteUrl = Astro.site ?? new URL('https://filippo.lollato.dev');
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
 
 const personJsonLd = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Filippo Lollato",
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Filippo Lollato',
   url: siteUrl.href,
-  email: "mailto:contact@lollato.dev",
-  jobTitle: "MSc Student in Artificial Intelligence Systems",
-  affiliation: { "@type": "CollegeOrUniversity", name: "University of Trento" },
-  sameAs: ["https://github.com/xupremix"],
-  knowsAbout: ["Machine Learning", "Rust", "Multi-agent systems", "Computer Vision", "NLP"],
+  email: 'mailto:contact@lollato.dev',
+  jobTitle: 'MSc Student in Artificial Intelligence Systems',
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'University of Trento' },
+  sameAs: [
+    'https://github.com/xupremix',
+    'https://www.linkedin.com/in/filippo-lollato-a36797227/',
+  ],
+  knowsAbout: ['Machine Learning', 'Rust', 'Multi-agent systems', 'Computer Vision', 'AI Systems'],
 });
 ---
 
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
-    <!-- Primary SEO -->
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#1e1e2e" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)" />
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -57,119 +58,105 @@ const personJsonLd = JSON.stringify({
     <link rel="preload" as="font" type="font/woff2" href={interRegularWoff2} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={interSemiboldWoff2} crossorigin />
 
-    <!-- Primary SEO -->
-    <title data-i18n={titleKey}>{title}</title>
-    <meta name="description" content={description} data-i18n-content={descriptionKey} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
     <meta name="author" content="Filippo Lollato" />
 
-    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:title" content={title} data-i18n-content={titleKey} />
-    <meta property="og:description" content={description} data-i18n-content={descriptionKey} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL(ogImage, siteUrl).href} />
     <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Filippo Lollato" />
 
-    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} data-i18n-content={titleKey} />
-    <meta name="twitter:description" content={description} data-i18n-content={descriptionKey} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={new URL(ogImage, siteUrl).href} />
 
     <script type="application/ld+json" set:html={personJsonLd} />
-
-    <!-- Plausible: cookieless, privacy-friendly page analytics -->
     <script defer data-domain="filippo.lollato.dev" src="https://plausible.io/js/script.js"></script>
+
+    <script is:inline>
+      (() => {
+        const savedTheme = localStorage.getItem('fl-theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+        const savedLang = localStorage.getItem('fl-lang');
+        if (savedLang === 'it' || savedLang === 'en') {
+          document.documentElement.lang = savedLang;
+        }
+      })();
+    </script>
   </head>
-  <body class="bg-base text-text font-sans">
-    <NetworkBackground />
-    <Nav />
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a href="/#top" class="wordmark">
+          <svg class="wordmark-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="32" cy="32" r="30.5" class="wm-bg"></circle>
+            <g class="wm-syn" stroke-width="2" stroke-linecap="round">
+              <line x1="16" y1="20" x2="39" y2="32"></line>
+              <line x1="16" y1="32" x2="39" y2="20"></line>
+              <line x1="16" y1="32" x2="39" y2="44"></line>
+              <line x1="16" y1="44" x2="39" y2="32"></line>
+            </g>
+            <g class="wm-ink-stroke" stroke-width="3.4" stroke-linecap="round">
+              <line x1="16" y1="20" x2="16" y2="44"></line>
+              <line x1="16" y1="44" x2="27" y2="44"></line>
+              <line x1="39" y1="20" x2="39" y2="44"></line>
+              <line x1="39" y1="20" x2="50" y2="20"></line>
+              <line x1="39" y1="32" x2="46" y2="32"></line>
+            </g>
+            <g class="wm-ink-fill">
+              <circle cx="16" cy="20" r="3.4"></circle>
+              <circle cx="16" cy="44" r="3.4"></circle>
+              <circle cx="39" cy="20" r="3.4"></circle>
+              <circle cx="50" cy="20" r="3.4"></circle>
+              <circle cx="39" cy="32" r="3.4"></circle>
+              <circle cx="46" cy="32" r="3.4"></circle>
+              <circle cx="39" cy="44" r="3.4"></circle>
+            </g>
+            <circle cx="27" cy="44" r="4" class="wm-dot"></circle>
+          </svg>
+          <span class="wordmark-name">Filippo Lollato</span>
+          <span class="wordmark-loc">Trento</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="/#work" data-nav="work" data-i18n="nav.work">Work</a>
+          <a href="/#focus" data-nav="focus" data-i18n="nav.focus">Focus</a>
+          <a href="/#background" data-nav="background" data-i18n="nav.background">Background</a>
+          <a href="/#workshop" data-nav="workshop" data-i18n="nav.workshop">Workshop</a>
+          <a href="/#contact" data-nav="contact" data-i18n="nav.contact">Contact</a>
+        </nav>
+
+        <div class="header-controls">
+          <button type="button" class="icon-pill" id="lang-toggle" aria-label="Switch language">
+            <span class="lang-en">EN</span>
+            <span class="sep" aria-hidden="true">/</span>
+            <span class="lang-it">IT</span>
+          </button>
+          <button type="button" class="icon-pill" id="theme-toggle" aria-label="Toggle color theme">
+            <span id="theme-label">Dark</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
     <slot />
-    <Footer />
+
+    <footer class="site-footer container">
+      <span>Filippo Lollato · Trento, Italy</span>
+      <span class="footer-note" data-i18n="footer.note">Open to work contracts, internships (curricular/extracurricular) &amp; Master's thesis · AI sector</span>
+    </footer>
 
     <script>
-      import { translations, type Language } from '../i18n';
-
-      const languageToggle = document.querySelector<HTMLButtonElement>('#language-toggle');
-
-      function setLanguage(language: Language) {
-        document.documentElement.lang = language;
-        localStorage.setItem('portfolio-language', language);
-        document.querySelector<HTMLMetaElement>('meta[property="og:locale"]')?.setAttribute('content', language === 'en' ? 'en_US' : 'it_IT');
-
-        document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((element) => {
-          const key = element.dataset.i18n;
-          const translation = key ? translations[key]?.[language] : undefined;
-          if (translation !== undefined) element.textContent = translation;
-        });
-
-        document.querySelectorAll<HTMLElement>('[data-i18n-html]').forEach((element) => {
-          const key = element.dataset.i18nHtml;
-          const translation = key ? translations[key]?.[language] : undefined;
-          if (translation !== undefined) element.innerHTML = translation;
-        });
-
-        document.querySelectorAll<HTMLElement>('[data-i18n-aria]').forEach((element) => {
-          const key = element.dataset.i18nAria;
-          const translation = key ? translations[key]?.[language] : undefined;
-          if (translation !== undefined) element.setAttribute('aria-label', translation);
-        });
-
-        document.querySelectorAll<HTMLElement>('[data-i18n-title]').forEach((element) => {
-          const key = element.dataset.i18nTitle;
-          const translation = key ? translations[key]?.[language] : undefined;
-          if (translation !== undefined) element.title = translation;
-        });
-
-        document.querySelectorAll<HTMLMetaElement>('[data-i18n-content]').forEach((element) => {
-          const key = element.dataset.i18nContent;
-          const translation = key ? translations[key]?.[language] : undefined;
-          if (translation !== undefined) element.content = translation;
-        });
-
-        if (languageToggle) {
-          languageToggle.textContent = language === 'en' ? 'IT' : 'EN';
-          languageToggle.setAttribute('aria-label', language === 'en' ? 'Switch language to Italian' : 'Passa alla lingua inglese');
-          languageToggle.title = language === 'en' ? 'Switch language to Italian' : 'Passa alla lingua inglese';
-          languageToggle.setAttribute('aria-pressed', String(language === 'it'));
-        }
-      }
-
-      const savedLanguage = localStorage.getItem('portfolio-language') === 'it' ? 'it' : 'en';
-      setLanguage(savedLanguage);
-      languageToggle?.addEventListener('click', () => {
-        setLanguage(document.documentElement.lang === 'en' ? 'it' : 'en');
-      });
-
-      // ── Scroll Reveal ──────────────────────────────────────
-      const revealObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-              revealObserver.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
-      );
-      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
-
-      // Dialog behavior (backdrop close, scroll lock/unlock) lives in
-      // src/components/DemoDialog.astro: do not duplicate it here.
-
-      // ── Network Background Triggers ─────────────────────────
-      // Send mouse coordinates to the NetworkBackground canvas when hovering
-      // interactive elements to trigger the "forward pass" wave.
-      document.querySelectorAll('a, button, .interactive-trigger').forEach((el) => {
-        el.addEventListener('mouseenter', (e) => {
-          const ev = e as MouseEvent;
-          window.dispatchEvent(new CustomEvent('trigger-forward-pass', {
-            detail: { x: ev.clientX, y: ev.clientY }
-          }));
-        });
-      });
+      import '../scripts/portfolio.js';
     </script>
   </body>
 </html>

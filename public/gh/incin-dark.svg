@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 310" width="100%" role="img" aria-label="incin - Rust deep learning framework with compile-time tensor shape checking on CUDA">
+  <rect x="0.6" y="0.6" width="838.8" height="308.8" rx="14" fill="#191917" stroke="#292926" stroke-width="1.25" />
+
+  <!-- Top header -->
+  <text x="26" y="34" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#eb4d1e" letter-spacing="1.4">01 · SOLO PROJECT · BSc THESIS · CRATES.IO</text>
+  <text x="814" y="34" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" fill="#72726a">github.com/xupremix/incin ↗</text>
+  <text x="26" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#f0f0ec" letter-spacing="-0.6">incin</text>
+  <text x="96" y="62" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="13" fill="#a6a69e">Compile-time tensor shape, dtype &amp; device verification in Rust + incin-lsp diagnostics</text>
+
+  <!-- Workbench outer frame -->
+  <rect x="24" y="82" width="792" height="184" rx="10" fill="#0f0f0e" stroke="#292926" stroke-width="1" />
+  <!-- Workbench bar -->
+  <line x1="24" y1="112" x2="816" y2="112" stroke="#232320" stroke-width="1" />
+  <line x1="432" y1="82" x2="432" y2="266" stroke="#232320" stroke-width="1" />
+
+  <text x="40" y="101" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" fill="#a6a69e">src/main.rs</text>
+  <text x="416" y="101" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#72726a">Cuda::new(0) · 8 ≠ 3</text>
+
+  <text x="448" y="101" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" fill="#a6a69e">incin-lsp · E0277</text>
+  <rect x="708" y="89" width="96" height="17" rx="8.5" fill="rgba(235, 77, 30, 0.14)" />
+  <text x="756" y="100.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#eb4d1e">diagnostic + fix</text>
+
+  <!-- Left pane: Rust Target-First CUDA code -->
+  <g font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.2" xml:space="preserve">
+    <text x="40" y="136"><tspan fill="#f06035" font-weight="600">use</tspan><tspan fill="#f0f0ec"> </tspan><tspan fill="#7dd3fc" font-weight="500">incin</tspan><tspan fill="#f0f0ec">::prelude::*;</tspan></text>
+
+    <text x="40" y="160"><tspan fill="#f06035" font-weight="600">let</tspan><tspan fill="#f0f0ec"> gpu = </tspan><tspan fill="#7dd3fc" font-weight="500">Cuda</tspan><tspan fill="#f0f0ec">::</tspan><tspan fill="#5eead4">new</tspan><tspan fill="#f0f0ec">(</tspan><tspan fill="#c4b5fd">0</tspan><tspan fill="#f0f0ec">);</tspan></text>
+
+    <text x="40" y="180"><tspan fill="#f06035" font-weight="600">let</tspan><tspan fill="#f0f0ec"> x </tspan><tspan fill="#7e7e76" font-size="10">: [4, 8]</tspan><tspan fill="#f0f0ec"> = gpu.</tspan><tspan fill="#5eead4">zeros</tspan><tspan fill="#f0f0ec">(</tspan><tspan fill="#fbbf24" font-weight="500">shape!</tspan><tspan fill="#f0f0ec">[</tspan><tspan fill="#c4b5fd">4</tspan><tspan fill="#f0f0ec">, </tspan><tspan fill="#c4b5fd">8</tspan><tspan fill="#f0f0ec">])?;</tspan></text>
+
+    <text x="40" y="198"><tspan fill="#f06035" font-weight="600">let</tspan><tspan fill="#f0f0ec"> w </tspan><tspan fill="#7e7e76" font-size="10">: [8, 2]</tspan><tspan fill="#f0f0ec"> = gpu.</tspan><tspan fill="#5eead4">zeros</tspan><tspan fill="#f0f0ec">(</tspan><tspan fill="#fbbf24" font-weight="500">shape!</tspan><tspan fill="#f0f0ec">[</tspan><tspan fill="#c4b5fd">8</tspan><tspan fill="#f0f0ec">, </tspan><tspan fill="#c4b5fd">2</tspan><tspan fill="#f0f0ec">])?;</tspan></text>
+
+    <text x="40" y="216"><tspan fill="#f06035" font-weight="600">let</tspan><tspan fill="#f0f0ec"> y </tspan><tspan fill="#7e7e76" font-size="10">: [4, 2]</tspan><tspan fill="#f0f0ec"> = x.</tspan><tspan fill="#5eead4">matmul</tspan><tspan fill="#f0f0ec">(&amp;w)?;</tspan></text>
+
+    <text x="40" y="236"><tspan fill="#f06035" font-weight="600">let</tspan><tspan fill="#f0f0ec"> bad </tspan><tspan fill="#7e7e76" font-size="10">: [3, 8]</tspan><tspan fill="#f0f0ec"> = gpu.</tspan><tspan fill="#5eead4">zeros</tspan><tspan fill="#f0f0ec">(</tspan><tspan fill="#fbbf24" font-weight="500">shape!</tspan><tspan fill="#f0f0ec">[</tspan><tspan fill="#c4b5fd">3</tspan><tspan fill="#f0f0ec">, </tspan><tspan fill="#c4b5fd">8</tspan><tspan fill="#f0f0ec">])?;</tspan></text>
+
+    <text x="40" y="254"><tspan fill="#f06035" font-weight="600">let</tspan><tspan fill="#f0f0ec"> _ = x.</tspan><tspan fill="#5eead4">matmul</tspan><tspan fill="#f0f0ec">(&amp;bad)?;</tspan></text>
+    <!-- Wavy underline under matmul(&bad) -->
+    <path d="M 108 257 q 3 2.5 6 0 t 6 0 t 6 0 t 6 0 t 6 0 t 6 0 t 6 0 t 6 0 t 6 0 t 6 0 t 6 0 t 6 0 t 6 0" fill="none" stroke="#eb4d1e" stroke-width="1.3" />
+  </g>
+
+  <!-- Right pane: incin-lsp diagnostic with exact aligned carets -->
+  <g font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11">
+    <text x="448" y="136"><tspan fill="#eb4d1e" font-weight="600">error[E0277]</tspan><tspan fill="#a6a69e">: Cannot matrix-multiply</tspan></text>
+    <text x="462" y="152" fill="#a6a69e">shape `(4, 8)` with `(3, 8)`</text>
+
+    <text x="462" y="178" fill="#a6a69e">lhs shape = (4, 8)</text>
+    <text x="568" y="193" fill="#eb4d1e" font-weight="600">^ inner dim = 8</text>
+    <text x="462" y="209" fill="#a6a69e">rhs shape = (3, 8)</text>
+    <text x="548" y="224" fill="#eb4d1e" font-weight="600">^ inner dim = 3</text>
+
+    <text x="448" y="249" fill="#f0f0ec" font-weight="500">8 ≠ 3 → change inner dim 8↔3 (or transpose).</text>
+  </g>
+
+  <!-- Bottom tech strip -->
+  <text x="26" y="291" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" fill="#72726a">Rust  ·  Target-First API  ·  Autograd  ·  ONNX  ·  CUDA / WGPU / CPU  ·  incin-lsp  ·  cargo-incin</text>
+</svg>

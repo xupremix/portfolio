@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 198" width="100%" role="img" aria-label="ASA Autobots - Cooperative BDI + Llama 3.3 70B + PDDL multi-agent system">
+  <rect x="0.6" y="0.6" width="838.8" height="196.8" rx="14" fill="#191917" stroke="#292926" stroke-width="1.25" />
+
+  <text x="26" y="32" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#eb4d1e" letter-spacing="1.4">02 · CO-LEAD · TEAM OF 2 · 91.5% TEST COVERAGE</text>
+  <text x="814" y="32" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" fill="#72726a">ale-bena/asa-autobots ↗</text>
+
+  <text x="26" y="60" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#f0f0ec" letter-spacing="-0.4">ASA Autobots</text>
+
+  <text x="26" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="13" fill="#a6a69e">Cooperative two-agent Deliveroo system pairing a BDI Physical Executor (Agent 1)</text>
+  <text x="26" y="102" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="13" fill="#a6a69e">with an LLM Cognitive Coordinator (Agent 2, llama-3.3-70b) over P2P contracts,</text>
+  <text x="26" y="120" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="13" fill="#a6a69e">plus a STRIPS PDDL fallback (deliveroo-crates) for pushable crate clearance.</text>
+
+  <text x="26" y="144" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.8" fill="#72726a">Tools: <tspan fill="#a6a69e">cooperate_with_agent · move_agent_to_coordinate</tspan></text>
+  <text x="72" y="159" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.8" fill="#a6a69e">evaluate_math_expression · get_local_context</text>
+  <text x="26" y="180" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" fill="#72726a">Node.js  ·  BDI  ·  Llama 3.3 70B  ·  STRIPS PDDL  ·  P2P</text>
+
+  <!-- Right mini real tool schema snippet -->
+  <rect x="540" y="48" width="274" height="134" rx="9" fill="#0f0f0e" stroke="#292926" stroke-width="1" />
+  <text x="554" y="68" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#eb4d1e">cooperate_with_agent</text>
+  <text x="802" y="68" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#4ade80">toolsRegistry.js</text>
+  <line x1="540" y1="77" x2="814" y2="77" stroke="#232320" stroke-width="1" />
+  <g font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5">
+    <text x="554" y="96"><tspan fill="#72726a">{ </tspan><tspan fill="#7dd3fc">"id"</tspan><tspan fill="#72726a">: </tspan><tspan fill="#fbbf24">BDI_AGENT_ID</tspan><tspan fill="#72726a">,</tspan></text>
+    <text x="566" y="112"><tspan fill="#7dd3fc">"contract"</tspan><tspan fill="#72726a">: {</tspan></text>
+    <text x="578" y="128"><tspan fill="#7dd3fc">"type"</tspan><tspan fill="#72726a">: </tspan><tspan fill="#86efac">"RELAY"</tspan><tspan fill="#72726a">,</tspan></text>
+    <text x="578" y="144"><tspan fill="#7dd3fc">"courierId"</tspan><tspan fill="#72726a">: </tspan><tspan fill="#fbbf24">BDI_AGENT_ID</tspan></text>
+    <text x="566" y="160" fill="#72726a">}</text>
+    <text x="554" y="173" fill="#72726a">}</text>
+  </g>
+</svg>
