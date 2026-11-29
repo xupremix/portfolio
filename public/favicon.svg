@@ -28,5 +28,5 @@
     <circle cx="39" cy="44" r="3.4"/>
   </g>
   <!-- Signature signal orange node -->
-  <circle cx="27" cy="44" r="3.9" fill="#F04E1F"/>
+  <circle cx="27" cy="44" r="3.4" fill="#F04E1F"/>
 </svg>
