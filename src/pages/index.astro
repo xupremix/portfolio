@@ -650,12 +650,11 @@ import Layout from '../layouts/Layout.astro';
               data-lightbox-index="4"
               aria-label="Open Dactyl Manuform photo in lightbox"
             >
-              <img
-                id="dactyl-stage-img"
-                src="/images/personal/dactyl-05-finished.webp"
-                alt="Finished hand-wired Dactyl Manuform split keyboard"
-                loading="lazy"
-              />
+              <img data-slide="0" src="/images/personal/dactyl-01-shell.webp" alt="01 · 3D-printed shell" decoding="async" fetchpriority="low" />
+              <img data-slide="1" src="/images/personal/dactyl-02-controllers.webp" alt="02 · Split firmware link" decoding="async" fetchpriority="low" />
+              <img data-slide="2" src="/images/personal/dactyl-03-plates.webp" alt="03 · Custom metal baseplates" decoding="async" fetchpriority="low" />
+              <img data-slide="3" src="/images/personal/dactyl-04-handwired.webp" alt="04 · Hand-wired matrix" decoding="async" fetchpriority="low" />
+              <img data-slide="4" class="is-active" src="/images/personal/dactyl-05-finished.webp" alt="05 · Daily driver" decoding="async" />
               <span class="zoom-hint" data-i18n="gallery.zoom">Expand</span>
             </button>
             <p class="stage-caption" id="dactyl-caption"></p>
@@ -696,12 +695,9 @@ import Layout from '../layouts/Layout.astro';
               data-lightbox-index="2"
               aria-label="Open Home AI server photo in lightbox"
             >
-              <img
-                id="server-stage-img"
-                src="/images/personal/server-03-dual-rtx.webp"
-                alt="Home AI server inside Silent Base 802 with dual RTX 3060 GPUs"
-                loading="lazy"
-              />
+              <img data-slide="0" src="/images/personal/server-01-v100.webp" alt="v1 · Passively cooled Tesla V100" decoding="async" fetchpriority="low" />
+              <img data-slide="1" src="/images/personal/server-02-openframe.webp" alt="v2 · Open-frame Xeon testbed" decoding="async" fetchpriority="low" />
+              <img data-slide="2" class="is-active" src="/images/personal/server-03-dual-rtx.webp" alt="v3 · Silent Base 802 · Dual RTX 3060" decoding="async" />
               <span class="zoom-hint" data-i18n="gallery.zoom">Expand</span>
             </button>
             <p class="stage-caption" id="server-caption"></p>

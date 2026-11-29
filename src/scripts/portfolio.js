@@ -700,35 +700,61 @@ document.querySelectorAll('[data-demo-toggle]').forEach((btn) => {
   });
 });
 
-/* ── Workshop Galleries ────────────────────────────────────────────────── */
+/* ── Workshop Galleries (pre-decoded stacked slides for 0ms switching) ─── */
 function renderGallery(name, index) {
   const items = galleries[name];
   if (!items || !items[index]) return;
   galleryState[name] = index;
 
   const item = items[index];
-  const img = document.getElementById(`${name}-stage-img`);
   const caption = document.getElementById(`${name}-caption`);
   const stageBtn = document.getElementById(`${name}-stage-btn`);
 
-  if (img) {
-    img.src = item.src;
-    img.alt = item.title[currentLang];
+  if (stageBtn) {
+    stageBtn.dataset.lightboxIndex = String(index);
+    stageBtn.querySelectorAll('img[data-slide]').forEach((slide) => {
+      const active = Number(slide.dataset.slide) === index;
+      slide.classList.toggle('is-active', active);
+      if (active) slide.alt = item.title[currentLang];
+    });
   }
   if (caption) caption.textContent = item.caption[currentLang];
-  if (stageBtn) stageBtn.dataset.lightboxIndex = String(index);
 
   document.querySelectorAll(`[data-gallery="${name}"] .step-btn`).forEach((btn) => {
     btn.setAttribute('aria-selected', String(Number(btn.dataset.step) === index));
   });
 }
 
+function warmGallerySlides(container) {
+  container.querySelectorAll('img[data-slide]').forEach((img) => {
+    if (img.dataset.warmed) return;
+    img.dataset.warmed = '1';
+    if (img.decode) img.decode().catch(() => {});
+  });
+}
+
 document.querySelectorAll('[data-gallery]').forEach((container) => {
   const name = container.dataset.gallery;
   container.querySelectorAll('.step-btn').forEach((btn) => {
+    btn.addEventListener('pointerenter', () => warmGallerySlides(container), { passive: true });
     btn.addEventListener('click', () => renderGallery(name, Number(btn.dataset.step)));
   });
 });
+
+// Pre-decode all workshop slides as soon as the section nears the viewport
+const workshopSection = document.getElementById('workshop');
+if (workshopSection && 'IntersectionObserver' in window) {
+  const warmObs = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        document.querySelectorAll('[data-gallery]').forEach(warmGallerySlides);
+        warmObs.disconnect();
+      }
+    },
+    { rootMargin: '900px 0px' },
+  );
+  warmObs.observe(workshopSection);
+}
 
 /* ── Native Accessible Lightbox (<dialog>) ─────────────────────────────── */
 const lightbox = document.getElementById('lightbox');
@@ -736,6 +762,16 @@ const lbImg = document.getElementById('lightbox-img');
 const lbTitle = document.getElementById('lightbox-title');
 const lbCaption = document.getElementById('lightbox-caption');
 const lbCounter = document.getElementById('lightbox-counter');
+
+const lbPreloadCache = new Map();
+function preloadLbUrl(url) {
+  if (!url || lbPreloadCache.has(url)) return;
+  const img = new Image();
+  img.decoding = 'async';
+  img.src = url;
+  img.decode?.().catch(() => {});
+  lbPreloadCache.set(url, img);
+}
 
 function renderLightbox() {
   const items = galleries[lbGroup] || [];
@@ -748,6 +784,11 @@ function renderLightbox() {
   lbCaption.textContent = cap;
   lbCaption.hidden = !cap;
   lbCounter.textContent = `${lbIndex + 1} / ${items.length}`;
+  // Pre-decode neighbors so next/prev feels instantaneous
+  if (items.length > 1) {
+    preloadLbUrl(items[(lbIndex + 1) % items.length].src);
+    preloadLbUrl(items[(lbIndex - 1 + items.length) % items.length].src);
+  }
 }
 
 function openLightbox(group, index) {
