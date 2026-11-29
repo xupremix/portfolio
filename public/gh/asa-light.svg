@@ -1,30 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 198" width="100%" role="img" aria-label="ASA Autobots - Cooperative BDI + Llama 3.3 70B + PDDL multi-agent system">
-  <rect x="0.6" y="0.6" width="838.8" height="196.8" rx="14" fill="#ffffff" stroke="#dfdfd8" stroke-width="1.25" />
+  <rect x="0.6" y="0.6" width="838.8" height="196.8" rx="14" fill="rgba(246, 248, 250, 0.72)" stroke="rgba(31, 35, 40, 0.14)" stroke-width="1.2" />
 
   <text x="26" y="32" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#e04618" letter-spacing="1.4">02 · CO-LEAD · TEAM OF 2 · 91.5% TEST COVERAGE</text>
-  <text x="814" y="32" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" fill="#7a7a72">ale-bena/asa-autobots ↗</text>
+  <text x="814" y="32" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" fill="#6e7781">ale-bena/asa-autobots ↗</text>
 
-  <text x="26" y="60" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#141413" letter-spacing="-0.4">ASA Autobots</text>
+  <text x="26" y="60" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#1f2328" letter-spacing="-0.4">ASA Autobots</text>
 
-  <text x="26" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="13" fill="#52524d">Cooperative two-agent Deliveroo system pairing a BDI Physical Executor (Agent 1)</text>
-  <text x="26" y="102" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="13" fill="#52524d">with an LLM Cognitive Coordinator (Agent 2, llama-3.3-70b) over P2P contracts,</text>
-  <text x="26" y="120" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="13" fill="#52524d">plus a STRIPS PDDL fallback (deliveroo-crates) for pushable crate clearance.</text>
+  <text x="26" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="13" fill="#59636e">Cooperative two-agent Deliveroo system pairing a BDI Physical Executor (Agent 1)</text>
+  <text x="26" y="102" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="13" fill="#59636e">with an LLM Cognitive Coordinator (Agent 2, llama-3.3-70b) over P2P contracts,</text>
+  <text x="26" y="120" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="13" fill="#59636e">plus a STRIPS PDDL fallback (deliveroo-crates) for pushable crate clearance.</text>
 
-  <text x="26" y="144" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.8" fill="#7a7a72">Tools: <tspan fill="#52524d">cooperate_with_agent · move_agent_to_coordinate</tspan></text>
-  <text x="72" y="159" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.8" fill="#52524d">evaluate_math_expression · get_local_context</text>
-  <text x="26" y="180" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" fill="#7a7a72">Node.js  ·  BDI  ·  Llama 3.3 70B  ·  STRIPS PDDL  ·  P2P</text>
+  <text x="26" y="144" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.8" fill="#6e7781">Tools: <tspan fill="#59636e">cooperate_with_agent · move_agent_to_coordinate</tspan></text>
+  <text x="72" y="159" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.8" fill="#59636e">evaluate_math_expression · get_local_context</text>
+  <text x="26" y="180" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" fill="#6e7781">Node.js  ·  BDI  ·  Llama 3.3 70B  ·  STRIPS PDDL  ·  P2P</text>
 
-  <!-- Right mini real tool schema snippet -->
-  <rect x="540" y="48" width="274" height="134" rx="9" fill="#f4f4f0" stroke="#dfdfd8" stroke-width="1" />
+  <rect x="540" y="48" width="274" height="134" rx="9" fill="rgba(255, 255, 255, 0.85)" stroke="rgba(31, 35, 40, 0.14)" stroke-width="1" />
   <text x="554" y="68" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#e04618">cooperate_with_agent</text>
-  <text x="802" y="68" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#15803d">toolsRegistry.js</text>
-  <line x1="540" y1="77" x2="814" y2="77" stroke="#e6e6df" stroke-width="1" />
+  <text x="802" y="68" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#1a7f37">toolsRegistry.js</text>
+  <line x1="540" y1="77" x2="814" y2="77" stroke="rgba(31, 35, 40, 0.09)" stroke-width="1" />
   <g font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5">
-    <text x="554" y="96"><tspan fill="#7a7a72">{ </tspan><tspan fill="#1d4ed8">"id"</tspan><tspan fill="#7a7a72">: </tspan><tspan fill="#b45309">BDI_AGENT_ID</tspan><tspan fill="#7a7a72">,</tspan></text>
-    <text x="566" y="112"><tspan fill="#1d4ed8">"contract"</tspan><tspan fill="#7a7a72">: {</tspan></text>
-    <text x="578" y="128"><tspan fill="#1d4ed8">"type"</tspan><tspan fill="#7a7a72">: </tspan><tspan fill="#15803d">"RELAY"</tspan><tspan fill="#7a7a72">,</tspan></text>
-    <text x="578" y="144"><tspan fill="#1d4ed8">"courierId"</tspan><tspan fill="#7a7a72">: </tspan><tspan fill="#b45309">BDI_AGENT_ID</tspan></text>
-    <text x="566" y="160" fill="#7a7a72">}</text>
-    <text x="554" y="173" fill="#7a7a72">}</text>
+    <text x="554" y="96"><tspan fill="#6e7781">{ </tspan><tspan fill="#0550ae">"id"</tspan><tspan fill="#6e7781">: </tspan><tspan fill="#953800">BDI_AGENT_ID</tspan><tspan fill="#6e7781">,</tspan></text>
+    <text x="566" y="112"><tspan fill="#0550ae">"contract"</tspan><tspan fill="#6e7781">: {</tspan></text>
+    <text x="578" y="128"><tspan fill="#0550ae">"type"</tspan><tspan fill="#6e7781">: </tspan><tspan fill="#116329">"RELAY"</tspan><tspan fill="#6e7781">,</tspan></text>
+    <text x="578" y="144"><tspan fill="#0550ae">"courierId"</tspan><tspan fill="#6e7781">: </tspan><tspan fill="#953800">BDI_AGENT_ID</tspan></text>
+    <text x="566" y="160" fill="#6e7781">}</text>
+    <text x="554" y="173" fill="#6e7781">}</text>
   </g>
 </svg>

@@ -1,19 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 206" width="100%" role="img" aria-label="Technical stack and tools">
-  <rect x="0.6" y="0.6" width="838.8" height="204.8" rx="14" fill="#191917" stroke="#292926" stroke-width="1.25" />
-  <text x="26" y="30" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#eb4d1e" letter-spacing="1.4">STACK &amp; TOOLKIT</text>
-  <text x="814" y="30" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#72726a">Italian (Native) · English C1</text>
-  <line x1="26" y1="42" x2="814" y2="42" stroke="#232320" stroke-width="1" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 206" width="100%" role="img" aria-label="Technical stack and toolkit">
+  <rect x="0.6" y="0.6" width="838.8" height="204.8" rx="14" fill="rgba(13, 17, 23, 0.42)" stroke="rgba(205, 217, 229, 0.16)" stroke-width="1.2" />
+  <text x="26" y="30" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#ff5722" letter-spacing="1.4">STACK &amp; TOOLKIT</text>
+  <text x="814" y="30" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#768390">Italian (Native) · English C1</text>
+  <line x1="26" y1="42" x2="814" y2="42" stroke="rgba(205, 217, 229, 0.10)" stroke-width="1" />
   
-  <text x="26" y="66" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#72726a" letter-spacing="0.8">LANGUAGES &amp; SYSTEMS</text>
-  <text x="218" y="66" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="13" fill="#f0f0ec">Rust · Python · C++20 · TypeScript · SQL · CUDA C/C++ · Linux · CMake · Cargo</text>
-  <line x1="26" y1="81" x2="814" y2="81" stroke="#232320" stroke-width="1" />
-  <text x="26" y="104" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#72726a" letter-spacing="0.8">AI SYSTEMS &amp; AGENTS</text>
-  <text x="218" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="13" fill="#f0f0ec">Multi-Agent Systems (BDI, PDDL) · LLM Tool Use · Streaming APIs (SSE, WS) · RAG</text>
-  <line x1="26" y1="119" x2="814" y2="119" stroke="#232320" stroke-width="1" />
-  <text x="26" y="142" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#72726a" letter-spacing="0.8">ML &amp; PERCEPTION</text>
-  <text x="218" y="142" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="13" fill="#f0f0ec">PyTorch · Hugging Face · PPO · MOT15/17/20 (TrackEval) · Domain Adaptation (DANN)</text>
-  <line x1="26" y1="157" x2="814" y2="157" stroke="#232320" stroke-width="1" />
-  <text x="26" y="180" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#72726a" letter-spacing="0.8">BACKEND &amp; SERVING</text>
-  <text x="218" y="180" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="13" fill="#f0f0ec">Docker · REST APIs · Axum · Node.js · vLLM · Ollama · ONNX · Quantization (GGUF, FP8)</text>
+  <text x="26" y="66" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#768390" letter-spacing="0.8">LANGUAGES &amp; SYSTEMS</text>
+  <text x="218" y="66" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="13" fill="#f0f6fc">Rust · Python · C++20 · TypeScript · SQL · CUDA C/C++ · Linux · CMake · Cargo</text>
+  <line x1="26" y1="81" x2="814" y2="81" stroke="rgba(205, 217, 229, 0.10)" stroke-width="1" />
+  <text x="26" y="104" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#768390" letter-spacing="0.8">AI SYSTEMS &amp; AGENTS</text>
+  <text x="218" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="13" fill="#f0f6fc">Multi-Agent Systems (BDI, PDDL) · LLM Tool Use · Streaming APIs (SSE, WS) · RAG</text>
+  <line x1="26" y1="119" x2="814" y2="119" stroke="rgba(205, 217, 229, 0.10)" stroke-width="1" />
+  <text x="26" y="142" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#768390" letter-spacing="0.8">ML &amp; PERCEPTION</text>
+  <text x="218" y="142" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="13" fill="#f0f6fc">PyTorch · Hugging Face · PPO · MOT15/17/20 (TrackEval) · Domain Adaptation (DANN)</text>
+  <line x1="26" y1="157" x2="814" y2="157" stroke="rgba(205, 217, 229, 0.10)" stroke-width="1" />
+  <text x="26" y="180" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#768390" letter-spacing="0.8">BACKEND &amp; SERVING</text>
+  <text x="218" y="180" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="13" fill="#f0f6fc">Docker · REST APIs · Axum · Node.js · vLLM · Ollama · ONNX · Quantization (GGUF, FP8)</text>
   
 </svg>
