@@ -1,32 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <circle cx="32" cy="32" r="31" fill="#F5F5F2" stroke="#E2E2DC" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" fill="none">
+  <circle cx="180" cy="180" r="176" fill="#F6F6F3" stroke="#E2E2DC" stroke-width="4" />
   <!-- Synapse edges between L and F -->
-  <g stroke="#C6C6C0" stroke-width="1.8" stroke-linecap="round">
-    <line x1="16" y1="20" x2="39" y2="32"/>
-    <line x1="16" y1="32" x2="39" y2="20"/>
-    <line x1="16" y1="32" x2="39" y2="44"/>
-    <line x1="16" y1="44" x2="39" y2="32"/>
+  <g stroke="#C8C8C2" stroke-width="5.5" stroke-linecap="round">
+    <line x1="61" y1="104" x2="219" y2="180" />
+    <line x1="61" y1="180" x2="219" y2="104" />
+    <line x1="61" y1="180" x2="219" y2="256" />
+    <line x1="61" y1="256" x2="219" y2="180" />
   </g>
   <!-- L & F stems -->
-  <g stroke="#141413" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-    <!-- L -->
-    <line x1="16" y1="20" x2="16" y2="44"/>
-    <line x1="16" y1="44" x2="27" y2="44"/>
-    <!-- F -->
-    <line x1="39" y1="20" x2="39" y2="44"/>
-    <line x1="39" y1="20" x2="50" y2="20"/>
-    <line x1="39" y1="32" x2="46" y2="32"/>
+  <g stroke="#111110" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="61" y1="104" x2="61" y2="256" />
+    <line x1="61" y1="256" x2="140" y2="256" />
+    <line x1="219" y1="104" x2="219" y2="256" />
+    <line x1="219" y1="104" x2="298" y2="104" />
+    <line x1="219" y1="180" x2="259" y2="180" />
   </g>
-  <!-- Nodes -->
-  <g fill="#141413">
-    <circle cx="16" cy="20" r="3.4"/>
-    <circle cx="16" cy="44" r="3.4"/>
-    <circle cx="39" cy="20" r="3.4"/>
-    <circle cx="50" cy="20" r="3.4"/>
-    <circle cx="39" cy="32" r="3.4"/>
-    <circle cx="46" cy="32" r="3.4"/>
-    <circle cx="39" cy="44" r="3.4"/>
+  <!-- Uniform nodes (exact same radius across all 8 dots) -->
+  <g fill="#111110">
+    <circle cx="61" cy="104" r="15.5" />
+    <circle cx="61" cy="256" r="15.5" />
+    <circle cx="219" cy="104" r="15.5" />
+    <circle cx="298" cy="104" r="15.5" />
+    <circle cx="219" cy="180" r="15.5" />
+    <circle cx="259" cy="180" r="15.5" />
+    <circle cx="219" cy="256" r="15.5" />
   </g>
-  <!-- Signature signal orange node -->
-  <circle cx="27" cy="44" r="3.4" fill="#F04E1F"/>
+  <!-- Signature signal orange node (identical radius) -->
+  <circle cx="140" cy="256" r="15.5" fill="#FF4D00" />
 </svg>
