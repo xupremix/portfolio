@@ -436,7 +436,7 @@ import Layout from '../layouts/Layout.astro';
                   <span class="ledger-role" data-i18n="project.role.small">Small Project · Open Weights</span>
                 </div>
                 <p data-i18n="project.dflash2.desc">
-                  Fine-tuned a drop-in DFlash2 speculative decoding drafter for Looped-Qwen3.8-Flash-Next (T=2). Looping the model's middle layers pushes reasoning past much larger and newer models like DeepSeek V4.1 without adding parameters, but shifts the intermediate activations the stock drafter relies on. I extracted dual-quant hidden-state taps from Strata and retrained DFlash2 with Q4_0 QAT to recover and surpass baseline speed.
+                  Fine-tuned a DFlash2 speculative decoding drafter for Looped-Qwen3.8-Flash-Next (T=2), using dual-quant hidden-state taps from Strata and Q4_0 QAT to fix the acceptance drop caused by looping.
                 </p>
                 <div class="ledger-foot">
                   <span class="impact-note" data-i18n="project.dflash2.impact">+27.1% T=2 decode speed (131.8 → 167.5 tok/s) · 84.4% acceptance · 324 MB pack</span>
@@ -479,33 +479,33 @@ import Layout from '../layouts/Layout.astro';
                 <div class="dflash-notes-grid">
                   <div class="dflash-note-card">
                     <span class="mono-kicker" data-i18n="dflash2.n1.kicker">01 · Looped Qwen3.8</span>
-                    <h4 data-i18n="dflash2.n1.title">Why looping beats bigger models</h4>
+                    <h4 data-i18n="dflash2.n1.title">Why looping works</h4>
                     <p data-i18n="dflash2.n1.body">
-                      Instead of adding more weights, sliderforthewin's Looped-Qwen3.8-Flash-Next runs the middle transformer layers of Qwen3.8-Flash-Next twice (T=2) with a lightweight recurrent adapter. Reusing the same parameters for an extra pass of iterative latent computation lets a relatively small MoE model outperform much larger and newer models like DeepSeek V4.1 without increasing VRAM.
+                      Looped-Qwen3.8 runs its middle transformer layers twice (T=2) via a small recurrent adapter. Extra latent compute on the same weights pushes it past larger, newer models like DeepSeek V4.1 without extra VRAM.
                     </p>
                   </div>
 
                   <div class="dflash-note-card">
-                    <span class="mono-kicker" data-i18n="dflash2.n2.kicker">02 · The bottleneck</span>
-                    <h4 data-i18n="dflash2.n2.title">How looping degraded the drafter</h4>
+                    <span class="mono-kicker" data-i18n="dflash2.n2.kicker">02 · The problem</span>
+                    <h4 data-i18n="dflash2.n2.title">Why the drafter slipped</h4>
                     <p data-i18n="dflash2.n2.body">
-                      DFlash2 is a parallel block-diffusion drafter that predicts upcoming tokens from intermediate hidden-state taps inside the target model. Looping the core twice shifts both those intermediate activations and the final token distribution away from standard single-pass (T=1) behavior. Since the stock drafter was only trained on T=1, acceptance dropped and rejected drafts wasted verification rounds.
+                      DFlash2 drafts tokens from intermediate hidden states. Looping shifts those activations away from standard T=1, so the stock drafter lost acceptance and wasted verify rounds.
                     </p>
                   </div>
 
                   <div class="dflash-note-card">
                     <span class="mono-kicker" data-i18n="dflash2.n3.kicker">03 · What I did</span>
-                    <h4 data-i18n="dflash2.n3.title">Dual-quant taps &amp; Q4_0 QAT</h4>
+                    <h4 data-i18n="dflash2.n3.title">Dual-quant taps &amp; QAT</h4>
                     <p data-i18n="dflash2.n3.body">
-                      I built a fine-tuning pipeline directly on Strata: single-pass fused extraction of hidden-state taps across 308 prompts (7 domains, 12+ languages), mixing IQ3_S and UD-IQ4_XS quantizations with 12% standard T=1 traces to prevent regression. After prototyping v1/v2 locally on my RTX 3060, I trained v3 with exact ggml Q4_0 straight-through QAT so the 324 MB quantized pack matches live runtime numerics, keeping norm_scale=1.00 after live tests showed higher accuracy beats wider speculative windows.
+                      Extracted hidden-state taps from Strata across 308 multilingual prompts (IQ3_S + UD-IQ4_XS, 12% T=1) and fine-tuned DFlash2 with ggml Q4_0 QAT, prototyping locally on an RTX 3060 before scaling v3 on a PRO 6000.
                     </p>
                   </div>
 
                   <div class="dflash-note-card">
                     <span class="mono-kicker" data-i18n="dflash2.n4.kicker">04 · Results</span>
-                    <h4 data-i18n="dflash2.n4.title">Faster T=2 with zero T=1 regression</h4>
+                    <h4 data-i18n="dflash2.n4.title">Faster T=2, better T=1</h4>
                     <p data-i18n="dflash2.n4.body">
-                      On an RTX PRO 6000 96 GB (IQ3_S, --spec 4 --draft-conf 0.7, greedy), v3-uncal lifted T=2 decode speed from 131.8 to 167.5 tok/s (+27.1%) and draft acceptance from 79.8% to 84.4% (+4.6 pp), winning all 8/8 held-out categories including Python, Rust, math, Italian, Chinese, and JSON. Standard T=1 also improved (73.9% to 79.0% acceptance, 154.7 to 239.8 tok/s). On my local PCIe-offloaded RTX 3060 12 GB, v2 QAT reached +14.0% (10.70 to 12.20 tok/s) at --spec 5 --draft-conf 0.7.
+                      PRO 6000 (T=2): 131.8 → 167.5 tok/s (+27.1%), 79.8% → 84.4% acceptance, 8/8 wins, with T=1 up to 79.0%. Local RTX 3060 (PCIe offload): +14.0% (10.7 → 12.2 tok/s) at --spec 5.
                     </p>
                   </div>
                 </div>
@@ -561,7 +561,7 @@ import Layout from '../layouts/Layout.astro';
                       </tbody>
                     </table>
                     <p class="metric-note" data-i18n="dflash2.tableNote">
-                      Released as drop-in 324 MB Apache-2.0 packs on Hugging Face. Greedy output parity is preserved (verified against strata-looped CUDA kernels, max_abs_diff = 8.42e-05).
+                      Drop-in 324 MB Apache-2.0 packs on Hugging Face. Greedy output parity verified against strata-looped CUDA kernels.
                     </p>
                   </div>
                 </div>
