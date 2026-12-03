@@ -42,6 +42,7 @@ const i18n = {
   },
   'project.role.solo': { en: 'Solo Project', it: 'Progetto individuale' },
   'project.role.colead': { en: 'Co-lead · Team of 2', it: 'Co-responsabile · Team di 2' },
+  'project.role.small': { en: 'Small Project · Open Weights', it: 'Piccolo progetto · Pesi aperti' },
   'project.status.inProgress': { en: 'In Progress', it: 'In corso' },
   'project.status.paused': { en: 'WIP · On pause', it: 'WIP · In pausa' },
 
@@ -55,6 +56,7 @@ const i18n = {
 
   'demo.inspect': { en: 'Inspect', it: 'Esplora' },
   'demo.mot': { en: 'Footage & results', it: 'Video e risultati' },
+  'demo.dflash2': { en: 'Notes & results', it: 'Note e risultati' },
 
   'project.asa.desc': {
     en: 'Cooperative two-agent Deliveroo system pairing a BDI Physical Executor (Agent 1) with an LLM Cognitive Coordinator (Agent 2, llama-3.3-70b) over P2P contracts, plus a STRIPS PDDL fallback (deliveroo-crates) for pushable crate clearance.',
@@ -76,6 +78,52 @@ const i18n = {
   'project.mot.impact': {
     en: 'Best HOTA on MOT15 (28.73) & MOT20 (42.98 vs ByteTrack 10.79)',
     it: 'Miglior HOTA su MOT15 (28,73) e MOT20 (42,98 vs ByteTrack 10,79)',
+  },
+  'project.dflash2.name': {
+    en: 'DFlash2 for Looped-Qwen3.8',
+    it: 'DFlash2 per Looped-Qwen3.8',
+  },
+  'project.dflash2.desc': {
+    en: "Fine-tuned a drop-in DFlash2 speculative decoding drafter for Looped-Qwen3.8-Flash-Next (T=2). Looping the model's middle layers pushes reasoning past much larger and newer models like DeepSeek V4.1 without adding parameters, but shifts the intermediate activations the stock drafter relies on. I extracted dual-quant hidden-state taps from Strata and retrained DFlash2 with Q4_0 QAT to recover and surpass baseline speed.",
+    it: 'Fine-tuning di un drafter DFlash2 per lo speculative decoding di Looped-Qwen3.8-Flash-Next (T=2). Ripetere i layer centrali spinge il ragionamento oltre modelli molto più grandi e recenti come DeepSeek V4.1 senza aggiungere parametri, ma sposta le attivazioni intermedie su cui si basa il drafter di serie. Ho estratto i tap dual-quant da Strata e riaddestrato DFlash2 con QAT Q4_0 per recuperare e superare la velocità di partenza.',
+  },
+  'project.dflash2.impact': {
+    en: '+27.1% T=2 decode speed (131.8 → 167.5 tok/s) · 84.4% acceptance · 324 MB pack',
+    it: '+27,1% velocità T=2 (131,8 → 167,5 tok/s) · 84,4% accettazione · pack da 324 MB',
+  },
+  'dflash2.tab1': { en: '01 Why & how', it: '01 Contesto e approccio' },
+  'dflash2.tab2': { en: '02 Benchmarks & chart', it: '02 Benchmark e grafico' },
+  'dflash2.n1.kicker': { en: '01 · Looped Qwen3.8', it: '01 · Looped Qwen3.8' },
+  'dflash2.n1.title': { en: 'Why looping beats bigger models', it: 'Perché il looping batte modelli più grandi' },
+  'dflash2.n1.body': {
+    en: "Instead of adding more weights, sliderforthewin's Looped-Qwen3.8-Flash-Next runs the middle transformer layers of Qwen3.8-Flash-Next twice (T=2) with a lightweight recurrent adapter. Reusing the same parameters for an extra pass of iterative latent computation lets a relatively small MoE model outperform much larger and newer models like DeepSeek V4.1 without increasing VRAM.",
+    it: 'Invece di aggiungere nuovi pesi, Looped-Qwen3.8-Flash-Next (di sliderforthewin) esegue due volte i layer centrali del transformer (T=2) con un adattatore ricorrente leggero. Riutilizzare gli stessi parametri per un passaggio extra di ragionamento latente permette a un modello MoE relativamente compatto di superare modelli molto più grandi e recenti come DeepSeek V4.1 senza aumentare la VRAM.',
+  },
+  'dflash2.n2.kicker': { en: '02 · The bottleneck', it: '02 · Il collo di bottiglia' },
+  'dflash2.n2.title': { en: 'How looping degraded the drafter', it: 'Come il looping ha penalizzato il drafter' },
+  'dflash2.n2.body': {
+    en: 'DFlash2 is a parallel block-diffusion drafter that predicts upcoming tokens from intermediate hidden-state taps inside the target model. Looping the core twice shifts both those intermediate activations and the final token distribution away from standard single-pass (T=1) behavior. Since the stock drafter was only trained on T=1, acceptance dropped and rejected drafts wasted verification rounds.',
+    it: 'DFlash2 è un drafter parallelo a block-diffusion che predice i token successivi leggendo gli hidden-state tap intermedi del modello target. Ripetere due volte i layer centrali sposta sia quelle attivazioni intermedie sia la distribuzione finale dei token rispetto al singolo passaggio (T=1). Essendo stato addestrato solo su T=1, il drafter originale perdeva accettazione e sprecava cicli di verifica.',
+  },
+  'dflash2.n3.kicker': { en: '03 · What I did', it: '03 · Cosa ho fatto' },
+  'dflash2.n3.title': { en: 'Dual-quant taps & Q4_0 QAT', it: 'Tap dual-quant e QAT Q4_0' },
+  'dflash2.n3.body': {
+    en: 'I built a fine-tuning pipeline directly on Strata: single-pass fused extraction of hidden-state taps across 308 prompts (7 domains, 12+ languages), mixing IQ3_S and UD-IQ4_XS quantizations with 12% standard T=1 traces to prevent regression. After prototyping v1/v2 locally on my RTX 3060, I trained v3 with exact ggml Q4_0 straight-through QAT so the 324 MB quantized pack matches live runtime numerics, keeping norm_scale=1.00 after live tests showed higher accuracy beats wider speculative windows.',
+    it: 'Ho costruito una pipeline completa su Strata: estrazione in singolo passaggio degli hidden-state tap su 308 prompt (7 domini, oltre 12 lingue), combinando le quantizzazioni IQ3_S e UD-IQ4_XS con il 12% di tracce T=1 standard per evitare regressioni. Dopo i test locali v1/v2 sulla mia RTX 3060, ho addestrato v3 con QAT Q4_0 compatibile con ggml così che il pack da 324 MB rispecchi la numerica reale, lasciando norm_scale=1.00 dopo aver verificato che maggiore accuratezza batte finestre speculative più ampie.',
+  },
+  'dflash2.n4.kicker': { en: '04 · Results', it: '04 · Risultati' },
+  'dflash2.n4.title': { en: 'Faster T=2 with zero T=1 regression', it: 'T=2 più veloce senza regressioni su T=1' },
+  'dflash2.n4.body': {
+    en: 'On an RTX PRO 6000 96 GB (IQ3_S, --spec 4 --draft-conf 0.7, greedy), v3-uncal lifted T=2 decode speed from 131.8 to 167.5 tok/s (+27.1%) and draft acceptance from 79.8% to 84.4% (+4.6 pp), winning all 8/8 held-out categories including Python, Rust, math, Italian, Chinese, and JSON. Standard T=1 also improved (73.9% to 79.0% acceptance, 154.7 to 239.8 tok/s). On my local PCIe-offloaded RTX 3060 12 GB, v2 QAT reached +14.0% (10.70 to 12.20 tok/s) at --spec 5 --draft-conf 0.7.',
+    it: 'Su RTX PRO 6000 96 GB (IQ3_S, --spec 4 --draft-conf 0.7, greedy), v3-uncal ha portato il decode T=2 da 131,8 a 167,5 tok/s (+27,1%) e l’accettazione da 79,8% a 84,4% (+4,6 pp), vincendo su tutte le 8 categorie di test (Python, Rust, matematica, italiano, cinese, JSON). Anche il T=1 standard è migliorato (accettazione 73,9% → 79,0%, 154,7 → 239,8 tok/s). Sulla mia RTX 3060 12 GB in offload PCIe, v2 QAT ha raggiunto +14,0% (10,70 → 12,20 tok/s) con --spec 5 --draft-conf 0.7.',
+  },
+  'dflash2.chartCap': {
+    en: 'PRO 6000 96 GB · IQ3_S, T=2, --spec 4 --draft-conf 0.7, greedy. Click to expand.',
+    it: 'PRO 6000 96 GB · IQ3_S, T=2, --spec 4 --draft-conf 0.7, greedy. Clicca per ingrandire.',
+  },
+  'dflash2.tableNote': {
+    en: 'Released as drop-in 324 MB Apache-2.0 packs on Hugging Face. Greedy output parity is preserved (verified against strata-looped CUDA kernels, max_abs_diff = 8.42e-05).',
+    it: 'Rilasciato come pack drop-in Apache-2.0 da 324 MB su Hugging Face. Parità greedy preservata (verificata rispetto ai kernel CUDA di strata-looped, max_abs_diff = 8,42e-05).',
   },
   'project.evolcpp.desc': {
     en: 'A C++20 port of incin implementing compile-time tensor shape and invariant checks via templates and CMake.',
@@ -509,6 +557,16 @@ const galleries = {
       },
     },
   ],
+  dflash2plots: [
+    {
+      src: '/media/dflash2-benchmark.png',
+      title: { en: 'Looped-Qwen3.8-Flash-Next · DFlash2 v3 Benchmark', it: 'Looped-Qwen3.8-Flash-Next · Benchmark DFlash2 v3' },
+      caption: {
+        en: 'Decode speed (131.8 vs 167.5 tok/s, +27.1%) and draft acceptance (79.8% vs 84.4%) across 8 held-out categories on RTX PRO 6000 96 GB (IQ3_S, T=2, --spec 4 --draft-conf 0.7, greedy).',
+        it: 'Velocità di decode (131,8 vs 167,5 tok/s, +27,1%) e accettazione draft (79,8% vs 84,4%) su 8 categorie di test su RTX PRO 6000 96 GB (IQ3_S, T=2, --spec 4 --draft-conf 0.7, greedy).',
+      },
+    },
+  ],
 };
 
 /* ── Global State ──────────────────────────────────────────────────────── */
@@ -672,6 +730,20 @@ document.querySelectorAll('[data-mot-tab]').forEach((btn) => {
   btn.addEventListener('click', () => selectMotTab(btn.dataset.motTab));
 });
 
+/* ── DFlash2 Artifact Tabs ─────────────────────────────────────────────── */
+function selectDflashTab(tab) {
+  document.querySelectorAll('[data-dflash-tab]').forEach((b) => {
+    b.setAttribute('aria-selected', String(b.dataset.dflashTab === tab));
+  });
+  document.querySelectorAll('[data-dflash-panel]').forEach((panel) => {
+    panel.hidden = panel.dataset.dflashPanel !== tab;
+  });
+}
+
+document.querySelectorAll('[data-dflash-tab]').forEach((btn) => {
+  btn.addEventListener('click', () => selectDflashTab(btn.dataset.dflashTab));
+});
+
 /* ── Expandable Project Drawers ────────────────────────────────────────── */
 document.querySelectorAll('[data-demo-toggle]').forEach((btn) => {
   btn.addEventListener('click', () => {
@@ -695,6 +767,10 @@ document.querySelectorAll('[data-demo-toggle]').forEach((btn) => {
         selectMotTab('mot17');
       } else {
         drawer.querySelectorAll('video').forEach((v) => v.pause());
+      }
+    } else if (id === 'dflash2') {
+      if (willOpen) {
+        selectDflashTab('notes');
       }
     }
   });
