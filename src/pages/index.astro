@@ -481,7 +481,7 @@ import Layout from '../layouts/Layout.astro';
                     <span class="mono-kicker" data-i18n="dflash2.n1.kicker">01 · Looped Qwen3.8</span>
                     <h4 data-i18n="dflash2.n1.title">Why looping works</h4>
                     <p data-i18n="dflash2.n1.body">
-                      Looped-Qwen3.8 runs its middle transformer layers twice (T=2) via a small recurrent adapter. Extra latent compute on the same weights pushes it past larger, newer models like DeepSeek V4.1 without extra VRAM.
+                      Looped-Qwen3.8 runs only its middle 16 layers (L16–31) twice via a 268 MB recurrent adapter. Refining the hidden state in place steers the model onto the right path faster: ~36% fewer reasoning tokens with big jumps on AIME 2025 (63% → 87%) and GPQA-Diamond (80% → 92%), at the same VRAM.
                     </p>
                   </div>
 
@@ -523,8 +523,8 @@ import Layout from '../layouts/Layout.astro';
                     </figure>
                   </div>
                   <div class="mot-info-pane">
-                    <span class="mono-kicker">Strata Live Benchmarks · Greedy Decode</span>
-                    <table class="data-table">
+                    <span class="mono-kicker">Strata Live Benchmarks · Greedy Decode (tok/s)</span>
+                    <table class="data-table dflash-table">
                       <thead>
                         <tr>
                           <th>Run</th>
@@ -535,27 +535,27 @@ import Layout from '../layouts/Layout.astro';
                       </thead>
                       <tbody>
                         <tr class="is-hi">
-                          <td>PRO 6000 · T=2 (8 cat.)</td>
-                          <td>131.8 tok/s<br /><small>79.8% acc</small></td>
-                          <td><strong>167.5 tok/s</strong><br /><small>84.4% acc</small></td>
+                          <td>PRO 6000 · T=2<br /><small>8 categories</small></td>
+                          <td>131.8<br /><small>79.8% acc</small></td>
+                          <td><strong>167.5</strong><br /><small>84.4% acc</small></td>
                           <td><strong>+27.1%</strong></td>
                         </tr>
                         <tr>
-                          <td>PRO 6000 · T=1 (3 cat.)</td>
-                          <td>154.7 tok/s<br /><small>73.9% acc</small></td>
-                          <td><strong>239.8 tok/s</strong><br /><small>79.0% acc</small></td>
+                          <td>PRO 6000 · T=1<br /><small>3 categories</small></td>
+                          <td>154.7<br /><small>73.9% acc</small></td>
+                          <td><strong>239.8</strong><br /><small>79.0% acc</small></td>
                           <td><strong>+5.1 pp</strong></td>
                         </tr>
                         <tr>
-                          <td>RTX 3060 · T=2 (s5 c0.7)</td>
-                          <td>10.70 tok/s<br /><small>12 GB PCIe</small></td>
-                          <td><strong>12.20 tok/s</strong><br /><small>v2 QAT</small></td>
+                          <td>RTX 3060 · T=2<br /><small>12 GB · s5 c0.7</small></td>
+                          <td>10.70<br /><small>PCIe offload</small></td>
+                          <td><strong>12.20</strong><br /><small>v2 QAT</small></td>
                           <td><strong>+14.0%</strong></td>
                         </tr>
                         <tr>
-                          <td>RTX 3060 · T=1 (4 prompts)</td>
-                          <td>17.30 tok/s<br /><small>79.8% acc</small></td>
-                          <td><strong>17.92 tok/s</strong><br /><small>83.5% acc</small></td>
+                          <td>RTX 3060 · T=1<br /><small>4 prompts</small></td>
+                          <td>17.30<br /><small>79.8% acc</small></td>
+                          <td><strong>17.92</strong><br /><small>83.5% acc</small></td>
                           <td><strong>+3.6%</strong></td>
                         </tr>
                       </tbody>

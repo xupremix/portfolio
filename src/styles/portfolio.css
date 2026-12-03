@@ -1187,6 +1187,16 @@ html[lang='it'] .lang-it {
   font-size: 10.6px;
 }
 
+.dflash-table th,
+.dflash-table td:not(:first-child) {
+  white-space: nowrap;
+}
+
+.dflash-table th,
+.dflash-table td {
+  padding: 7px 6px;
+}
+
 .demo-footnote {
   margin: 0;
   padding: 9px 14px;

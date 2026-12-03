@@ -96,8 +96,8 @@ const i18n = {
   'dflash2.n1.kicker': { en: '01 · Looped Qwen3.8', it: '01 · Looped Qwen3.8' },
   'dflash2.n1.title': { en: 'Why looping works', it: 'Perché il looping funziona' },
   'dflash2.n1.body': {
-    en: 'Looped-Qwen3.8 runs its middle transformer layers twice (T=2) via a small recurrent adapter. Extra latent compute on the same weights pushes it past larger, newer models like DeepSeek V4.1 without extra VRAM.',
-    it: 'Looped-Qwen3.8 esegue due volte i layer centrali (T=2) tramite un piccolo adattatore ricorrente. Più calcolo sugli stessi pesi lo porta oltre modelli più grandi come DeepSeek V4.1 senza VRAM extra.',
+    en: 'Looped-Qwen3.8 runs only its middle 16 layers (L16–31) twice via a 268 MB recurrent adapter. Refining the hidden state in place steers the model onto the right path faster: ~36% fewer reasoning tokens with big jumps on AIME 2025 (63% → 87%) and GPQA-Diamond (80% → 92%), at the same VRAM.',
+    it: 'Looped-Qwen3.8 esegue due volte solo i 16 layer centrali (L16–31) tramite un adattatore ricorrente da 268 MB. Rifinire lo stato nascosto sul posto porta il modello prima sulla strada giusta: ~36% di token in meno e grandi salti su AIME 2025 (63% → 87%) e GPQA-Diamond (80% → 92%), a parità di VRAM.',
   },
   'dflash2.n2.kicker': { en: '02 · The problem', it: '02 · Il problema' },
   'dflash2.n2.title': { en: 'Why the drafter slipped', it: 'Perché il drafter perdeva colpi' },
